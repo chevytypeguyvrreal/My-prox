@@ -534,17 +534,25 @@
   <section class="win" id="win-pip" data-app="pip" style="left:420px;top:40px;width:420px;height:500px">
     <div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Pip Studio</span></div>
     <div class="win-body" style="padding:12px;gap:4px;overflow-y:auto">
-      <div class="sec">Play</div>
-      <div class="row"><button class="btn mini pri" data-act="feed" type="button">🐟 Feed</button><button class="btn mini" data-act="dance" type="button">🎵 Dance</button><button class="btn mini" data-act="spin" type="button">🌀 Spin</button><button class="btn mini" data-act="jump" type="button">⬆️ Jump</button><button class="btn mini" data-act="snowball" type="button">⚾ Ball</button><button class="btn mini" data-act="sleep" type="button">💤 Sleep</button></div>
+      <div class="pip-stage"><canvas id="pipPreview" width="400" height="520"></canvas><strong id="pipTitle">Pip</strong></div>
+      <div class="row pip-nav"><button type="button" data-open="care">Care</button><button type="button" data-open="fish">Fish Catch</button><button type="button" data-open="ptalk">Talk</button></div>
+      <div class="sec">Moves</div>
+      <div class="pip-grid"><button type="button" data-act="feed">Feed</button><button type="button" data-act="dance">Dance</button><button type="button" data-act="wave">Wave</button><button type="button" data-act="jump">Jump</button><button type="button" data-act="spin">Spin</button><button type="button" data-act="flip">Backflip</button><button type="button" data-act="moonwalk">Moonwalk</button><button type="button" data-act="hearts">Hearts</button><button type="button" data-act="bubbles">Bubbles</button><button type="button" data-act="snowball">Snowball</button><button type="button" data-act="come">Come here</button><button type="button" data-act="sleep">Sleep</button></div>
+      <form id="pipSayForm" class="row"><input id="pipSayIn" maxlength="40" placeholder="Make Pip say something" autocomplete="off" style="flex:1"/><button class="btn mini pri" type="submit">Say</button></form>
+      <div class="sec">Outfits</div><div class="pip-grid" id="pipPresets"></div>
+      <div class="sec">Colors</div><div class="row" id="pipSkins"></div>
+      <div class="sec">My saved looks</div><div class="pip-grid" id="pipSlots"></div>
+      <div class="row"><button class="btn mini pri" id="pipRandom" type="button">Surprise me</button><button class="btn mini" id="pipPhoto" type="button">Save photo</button></div>
       <div class="sec" style="margin-top:8px">Customize</div>
       <div class="setting-row"><strong>Name</strong><input data-pip="name" maxlength="14" style="width:160px" /></div>
       <div class="setting-row"><strong>Body color</strong><input data-pip="body" type="color" style="width:60px;padding:2px" /></div>
       <div class="setting-row"><strong>Belly color</strong><input data-pip="belly" type="color" style="width:60px;padding:2px" /></div>
       <div class="setting-row"><strong>Beak and feet</strong><input data-pip="beak" type="color" style="width:60px;padding:2px" /></div>
-      <div class="setting-row"><strong>Hat</strong><select data-pip="hat" style="width:160px"><option value="party">Party</option><option value="crown">Crown</option><option value="cap">Cap</option><option value="tophat">Top hat</option><option value="beanie">Beanie</option><option value="none">None</option></select></div>
-      <div class="setting-row"><strong>Extra</strong><select data-pip="extra" style="width:160px"><option value="none">None</option><option value="glasses">Glasses</option><option value="shades">Shades</option><option value="bowtie">Bow tie</option><option value="phones">Headphones</option></select></div>
+      <div class="setting-row"><strong>Hat</strong><select data-pip="hat" style="width:160px"><option value="wizard">Wizard</option><option value="halo">Halo</option><option value="party">Party</option><option value="crown">Crown</option><option value="cap">Cap</option><option value="tophat">Top hat</option><option value="beanie">Beanie</option><option value="none">None</option></select></div>
+      <div class="setting-row"><strong>Extra</strong><select data-pip="extra" style="width:160px"><option value="none">None</option><option value="glasses">Glasses</option><option value="cape">Cape</option><option value="mustache">Mustache</option><option value="shades">Shades</option><option value="bowtie">Bow tie</option><option value="phones">Headphones</option></select></div>
+      <div class="setting-row"><strong>Aura</strong><select data-pip="aura" style="width:160px"><option value="none">None</option><option value="star">Sparkles</option><option value="heart">Hearts</option><option value="bubble">Bubbles</option></select></div>
       <div class="setting-row"><strong>Lil Pip</strong><input data-pip="lil" type="checkbox" style="width:auto" /></div>
-      <div class="setting-row"><strong>Hat color</strong><input data-pip="hatColor" type="color" style="width:60px;padding:2px" /></div>
+      <div class="setting-row"><strong>Accent color</strong><input data-pip="hatColor" type="color" style="width:60px;padding:2px" /></div>
       <div class="setting-row"><strong>Scarf</strong><input data-pip="scarf" type="checkbox" style="width:auto" /></div>
       <div class="setting-row"><strong>Size</strong><input data-pip="size" type="range" min="0.6" max="1.5" step="0.1" style="width:160px" /></div>
       <div class="setting-row"><strong>Bounciness</strong><input data-pip="bounce" type="range" min="0" max="1" step="0.1" style="width:160px" /></div>
@@ -590,7 +598,7 @@
 Tacos
 Burgers</textarea><button class="btn pri" id="whlGo" type="button">Pick for me</button><div id="whlOut" style="font-size:34px;font-weight:800;text-align:center">?</div></div></section>
   <section class="win" id="win-tapper" data-app="tapper" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Tapper</span></div><div class="win-body" style="padding:12px;gap:12px;overflow-y:auto"><div id="tpN" style="font-size:40px;font-weight:800;text-align:center">0</div><button id="tpGo" type="button" style="font-size:90px;background:none;border:0;cursor:pointer">🍪</button><button class="btn" id="tpUp" type="button"></button></div></section>
-  <section class="win" id="win-care" data-app="care" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Pip Care</span></div><div class="win-body" style="padding:12px;gap:10px;overflow-y:auto"><strong id="careLv" style="text-align:center;font-size:20px"></strong><div id="careBars" class="col"></div><div class="padgrid" style="grid-template-columns:repeat(4,1fr)"><button class="bigpad" data-care="feed" type="button">🐟</button><button class="bigpad" data-care="play" type="button">⚽</button><button class="bigpad" data-care="hug" type="button">🤗</button><button class="bigpad" data-care="nap" type="button">💤</button></div><div class="muted" style="text-align:center">Feed, play, hug, nap</div><strong>Pip's diary</strong><div id="careLog" class="col"></div></div></section>
+  <section class="win" id="win-care" data-app="care" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Pip Care</span></div><div class="win-body" style="padding:12px;gap:10px;overflow-y:auto"><strong id="careLv" style="text-align:center;font-size:20px"></strong><div id="careBars" class="col"></div><div class="padgrid" style="grid-template-columns:repeat(4,1fr)"><button class="bigpad" data-care="feed" type="button">Feed</button><button class="bigpad" data-care="play" type="button">Play</button><button class="bigpad" data-care="hug" type="button">Hug</button><button class="bigpad" data-care="nap" type="button">Nap</button></div><strong>Pip's diary</strong><div id="careLog" class="col"></div></div></section>
   <section class="win" id="win-fish" data-app="fish" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Fish Catch</span></div><div class="win-body" style="padding:12px;gap:10px;overflow-y:auto"><div class="row" style="justify-content:center"><span class="badge" id="fishInfo">Drag Pip to catch fish</span><button class="btn mini pri" id="fishGo" type="button">Start</button></div><canvas id="fishCv" width="400" height="300" style="width:100%;max-width:440px;margin:auto;border-radius:16px;background:#12365a;touch-action:none;flex:0 0 auto"></canvas></div></section>
   <section class="win" id="win-ptalk" data-app="ptalk" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Talk to Pip</span></div><div class="win-body" style="padding:12px;gap:10px;overflow-y:auto"><div id="talkLog" class="col" style="flex:1;min-height:80px;overflow-y:auto"></div><div class="row" id="talkQuick"></div><form id="talkForm" class="row"><input id="talkIn" placeholder="Say something to Pip" maxlength="80" autocomplete="off" style="flex:1"/><button class="btn pri mini" type="submit">Say</button></form></div></section>
   <!-- Full Settings -->
@@ -663,7 +671,7 @@ Burgers</textarea><button class="btn pri" id="whlGo" type="button">Pick for me</
     <span class="tray-chip" id="aiQuotaChip">AI: 100</span>
     <span class="tray-chip" id="coinChip"><span id="hudCoinSvg"></span><span id="hudCoinNum">0</span></span>
     <span class="tray-chip" id="onlineChip">0</span>
-    <button class="btn mini" id="buddyBtn" type="button" title="Show or hide Pip">🐧</button>
+    <button class="btn mini" id="buddyBtn" type="button" title="Show or hide Pip">Pip</button>
     <button class="btn mini" id="cloakBtn" type="button">Cloak</button>
     <span class="tray-chip" id="clockChip">12:00 PM</span>
   </div>
@@ -708,9 +716,9 @@ const STORE_CATALOG = [
 ];
 
 const ICON_PATHS = {
-  care: '<text x="12" y="18" text-anchor="middle" font-size="17">💙</text>',
-  fish: '<text x="12" y="18" text-anchor="middle" font-size="17">🐟</text>',
-  ptalk: '<text x="12" y="18" text-anchor="middle" font-size="17">💬</text>',
+  care: '<path d="M12 20C3 14 4 5 9 5c2 0 3 2 3 2s1-2 3-2c5 0 6 9-3 15z"/>',
+  fish: '<path d="M3 12c4-7 11-7 14 0-3 7-10 7-14 0zM17 12l4-4v8zM7 11h.1"/>',
+  ptalk: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
   piano: '<text x="12" y="18" text-anchor="middle" font-size="17">🎹</text>',
   whack: '<text x="12" y="18" text-anchor="middle" font-size="17">🔨</text>',
   simon: '<text x="12" y="18" text-anchor="middle" font-size="17">🟢</text>',
@@ -1443,12 +1451,12 @@ if(state.me?.username){$("captchaGate").classList.add("hidden");syncMusic();pull
 /* ================= 3D BUDDY ================= */
 (function(){
   const el=$("buddy"),cv=$("buddyCanvas"),c=cv.getContext("2d"),bubble=$("buddySay");
-  cv.width=300;cv.height=390;
-  const DEF={name:"Pip",body:"#1f2a44",belly:"#f8fafc",beak:"#f59e0b",hat:"none",hatColor:"#3b82f6",scarf:false,extra:"none",lil:true,size:1,bounce:0.7,speed:1.5};
+  cv.width=400;cv.height=520;
+  const DEF={name:"Pip",body:"#1f2a44",belly:"#f8fafc",beak:"#f59e0b",hat:"none",hatColor:"#3b82f6",scarf:false,extra:"none",aura:"none",lil:true,size:1,bounce:0.7,speed:1.5};
   let guest={};try{guest=JSON.parse(localStorage.getItem("chev_buddy_cfg")||"{}");}catch{}
   const cfg=()=>({...DEF,...((state.me?state.settings.buddy:guest)||{})});
   function save(patch){const next={...cfg(),...patch};if(state.me){state.settings.buddy=next;scheduleAccountPush(400);}else{guest=next;try{localStorage.setItem("chev_buddy_cfg",JSON.stringify(next));}catch{}}}
-  let x=40,y=0,vx=0,vy=0,dir=1,yaw=0,mode="walk",until=0,t=0,fx=[],drag=null,sayTimer,holdTimer,squash=0,squashV=0,spin=0,lastTap=0,ball=null,fish=null;
+  let x=40,y=0,vx=0,vy=0,dir=1,yaw=0,mode="walk",until=0,t=0,fx=[],drag=null,sayTimer,holdTimer,squash=0,squashV=0,spin=0,roll=0,flip=0,lastTap=0,ball=null,fish=null;
   const scale=()=>cfg().size*(window.innerHeight<520||window.innerWidth<760?0.65:1);
   const width=()=>100*scale();
   const clamp=v=>Math.max(0,Math.min(window.innerWidth-56-width(),v));
@@ -1458,14 +1466,20 @@ if(state.me?.username){$("captchaGate").classList.add("hidden");syncMusic();pull
   function setMode(m,ms){mode=m;until=Date.now()+ms;}
   function hop(power){vy=power;squashV+=0.09;}
   const acts={
-    pet(){setMode("wave",1800);hop(10);burst("💖");say(pick(["Hi friend! 👋","That tickles!","You're doing great!","Snack time ☕","Boing! Boing!"]));playTone(880,"sine",0.15);},
+    pet(){setMode("wave",1800);hop(10);burst("heart");say(pick(["Hi friend!","That tickles!","You're doing great!","Snack time?","Boing! Boing!"]));playTone(880,"sine",0.15);},
     jump(){setMode("wave",1500);hop(17);say("Wheee!");playTone(660,"triangle",0.18);},
-    spin(){spin+=Math.PI*4;setMode("idle",1500);hop(7);say("Dizzy! 🌀");},
-    dance(){setMode("dance",5000);say("🎵 La la la 🎵");[523,659,784,659,880,784].forEach((f,i)=>setTimeout(()=>playTone(f,"triangle",0.2),i*240));},
+    spin(){spin+=Math.PI*4;setMode("idle",1500);hop(7);say("Dizzy!");},
+    dance(){setMode("dance",5000);say("La la la!");[523,659,784,659,880,784].forEach((f,i)=>setTimeout(()=>playTone(f,"triangle",0.2),i*240));},
     feed(){fish={y:0};setMode("idle",2000);say("Ooh, a fish!");},
     snowball(){const side=Math.random()<.5?-1:1;ball={x:50+side*120,y:40,side};setMode("idle",2000);},
-    sleep(){setMode("sleep",15000);say("Zzz... 💤");},
-    cuddle(){setMode("wave",2000);burst("💕",10);say("Big hug! 🤗");}
+    sleep(){setMode("sleep",15000);say("Zzz...");},
+    wave(){setMode("wave",2200);say("Hiii!");},
+    flip(){flip=Math.PI*2;setMode("idle",1800);hop(19);say("Backflip!");playTone(740,"triangle",0.2);},
+    moonwalk(){setMode("moon",4500);say("Smooth.");},
+    hearts(){burst("heart",16);setMode("wave",1800);say("Love you!");},
+    bubbles(){burst("bubble",18);setMode("idle",2000);say("Blub blub!");playTone(1300,"sine",0.12);},
+    come(){setMode("come",4000);say("Coming!");},
+    cuddle(){setMode("wave",2000);burst("heart",10);say("Big hug!");}
   };
   el.addEventListener("pointerdown",e=>{e.stopPropagation();el.setPointerCapture(e.pointerId);drag={sx:e.clientX,sy:e.clientY,ox:x,oy:y,lx:e.clientX,ly:e.clientY,moved:false,held:false};vx=vy=0;holdTimer=setTimeout(()=>{if(drag&&!drag.moved){drag.held=true;acts.cuddle();}},600);});
   el.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.sx,dy=drag.sy-e.clientY;if(Math.hypot(dx,dy)>6){drag.moved=true;clearTimeout(holdTimer);}if(drag.moved){x=clamp(drag.ox+dx);y=Math.max(0,Math.min(window.innerHeight-260,drag.oy+dy));vx=e.clientX-drag.lx;vy=drag.ly-e.clientY;}drag.lx=e.clientX;drag.ly=e.clientY;});
@@ -1477,52 +1491,72 @@ if(state.me?.username){$("captchaGate").classList.add("hidden");syncMusic();pull
   el.addEventListener("pointerup",release);el.addEventListener("pointercancel",release);
   el.addEventListener("contextmenu",e=>{e.preventDefault();e.stopPropagation();focusApp("pip");});
 
-  // every part is a ball in 3D: [x, y (up), z (toward you), radius, color]
-  function parts(k,step,flap){
-    const P=[];const add=(px,py,pz,r,col)=>P.push([px,py,pz,r,col]);
-    add(-11,5+Math.max(0,step)*7,6+step*6,9,k.beak);add(11,5+Math.max(0,-step)*7,6-step*6,9,k.beak);
-    add(0,32,0,26,k.body);add(0,29,9,20,k.belly);
-    add(-26,34+flap*.5,0,8,k.body);add(-29-flap*.25,26+flap*1.5,0,6,k.body);
-    add(26,34+flap*.5,0,8,k.body);add(29+flap*.25,26+flap*1.5,0,6,k.body);
-    add(0,62,0,22,k.body);add(-6,61,9,14.5,k.belly);add(6,61,9,14.5,k.belly);
-    const shut=mode==="sleep"||(t%190)<7;
-    for(const s of[-1,1]){add(s*8,65,22,shut?1.2:3.6,"#0b1020");if(!shut)add(s*8-1.2,66.5,25.5,1.2,"#ffffff");add(s*13,57,19,3.2,"#fb7185");}
-    const open=fish&&fish.y>25?3:0;
-    add(0,58,23,4.5,k.beak);add(0,56-open,27,2.8,k.beak);
-    if(k.scarf){for(let i=0;i<22;i++){const a=i/22*Math.PI*2;add(Math.cos(a)*19,47,Math.sin(a)*19,4.5,i%4<2?"#3b82f6":"#ffffff");}add(12,41,21,5,"#3b82f6");add(14,34,24,4.5,"#ffffff");add(15,28,26,4,"#3b82f6");}
-    const ring=(py,r,size,col)=>{for(let i=0;i<16;i++){const a=i/16*Math.PI*2;add(Math.cos(a)*r,py,Math.sin(a)*r,size,col);}};
-    const H=k.hatColor;
-    if(k.hat==="party"){for(let i=0;i<9;i++)add(0,81+i*3.5,0,12-i*1.25,i%3===1?"#facc15":H);add(0,112,0,4,"#ffffff");}
-    else if(k.hat==="beanie"){add(0,75,-1,19,H);ring(75,19,4,"#ffffff");add(0,95,0,6,"#ffffff");}
-    const E=k.extra,ringAt=(cx,py,pz,r,col)=>{for(let i=0;i<12;i++){const a=i/12*Math.PI*2;add(cx+Math.cos(a)*r,py+Math.sin(a)*r,pz,1.4,col);}};
-    if(E==="glasses"){ringAt(-8,65,27,6,"#111111");ringAt(8,65,27,6,"#111111");add(0,66,28,1.4,"#111111");}
-    if(E==="shades"){for(const s of[-1,1]){add(s*9,65,27,5.5,"#0b0b0f");add(s*5,65,27,4.5,"#0b0b0f");}add(0,67,28,2,"#0b0b0f");}
-    if(E==="bowtie"){for(const s of[-1,1]){add(s*4,45,27,3,H);add(s*9,45,26,4.5,H);}add(0,45,29,2.5,"#ffffff");}
-    if(E==="phones"){for(let i=0;i<=10;i++){const a=i/10*Math.PI;add(Math.cos(a)*24,62+Math.sin(a)*24,0,3,"#222831");}add(-24,62,0,8,H);add(24,62,0,8,H);}
-    if(k.hat==="crown"){ring(80,13,4,"#facc15");for(let i=0;i<5;i++){const a=i/5*Math.PI*2;add(Math.cos(a)*13,87,Math.sin(a)*13,3.5,"#facc15");add(Math.cos(a)*13,92,Math.sin(a)*13,2,H);}}
-    if(k.hat==="cap"){add(0,76,-1,18,H);for(let i=-2;i<=2;i++)add(i*5,76,19,5,H);add(0,94,-1,3,"#ffffff");}
-    if(k.hat==="tophat"){ring(80,17,4,"#15151a");for(let i=0;i<5;i++)add(0,83+i*6,0,11,"#15151a");ring(84,10,3,H);}
-    return P;
-  }
+  // smooth vector Pip (100x130 space, feet at y=122)
+  const shade=(hex,n)=>{const v=parseInt(String(hex).slice(1),16),f=x=>Math.max(0,Math.min(255,x+n));return`rgb(${f(v>>16)},${f(v>>8&255)},${f(v&255)})`;};
+  const oval=(x,y,rx,ry,fill,rot=0)=>{c.fillStyle=fill;c.beginPath();c.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),rot,0,Math.PI*2);c.fill();};
+  const soft=(x,y,r,col,hi=55,lo=-35)=>{const g=c.createRadialGradient(x-r*.35,y-r*.45,r*.05,x,y,r*1.25);g.addColorStop(0,shade(col,hi));g.addColorStop(.45,col);g.addColorStop(1,shade(col,lo));return g;};
+  const shape=(d,fill)=>{c.fillStyle=fill;c.fill(new Path2D(d));};
+  function icon(kind,x,y,size){c.save();c.translate(x,y);c.scale(size,size);
+    if(kind==="heart")shape("M0 4C-9-2-6-9 0-4C6-9 9-2 0 4Z","#ff6b9a");
+    if(kind==="star")shape("M0-6Q1-1 6 0Q1 1 0 6Q-1 1-6 0Q-1-1 0-6Z","#ffd84d");
+    if(kind==="bubble"){c.strokeStyle="#9fe7ff";c.lineWidth=1.2;c.beginPath();c.arc(0,0,5,0,7);c.stroke();oval(-1.8,-1.8,1.2,1.2,"#ffffff");}
+    if(kind==="puff"){oval(0,0,4,4,"#ffffff");oval(4,2,3,3,"#dbeafe");}
+    if(kind==="z"){c.strokeStyle="#a5b4fc";c.lineWidth=1.6;c.lineJoin="round";c.beginPath();c.moveTo(-4,-4);c.lineTo(4,-4);c.lineTo(-4,4);c.lineTo(4,4);c.stroke();}
+    if(kind==="fish"){shape("M-9 0Q-1-7 7 0Q-1 7-9 0Z","#5cc8ff");shape("M5 0L11-5L11 5Z","#3aa0e0");oval(-4,-1,1.2,1.2,"#0b1020");}
+    c.restore();}
   function draw(k){
-    const walking=mode==="walk"&&!drag,dancing=mode==="dance";
+    const walking=(mode==="walk"||mode==="moon"||mode==="come")&&!drag,dancing=mode==="dance";
     const step=walking?Math.sin(t*.3):dancing?Math.sin(t*.45):0;
-    const flap=(mode==="wave"||dancing||drag||y>5)?12+Math.sin(t*.7)*9:0;
-    c.setTransform(3,0,0,3,0,0);c.clearRect(0,0,100,130);
-    const sh=Math.max(.3,1-y/300);c.fillStyle="rgba(0,0,0,.3)";c.beginPath();c.ellipse(50,123,28*sh,5*sh,0,0,Math.PI*2);c.fill();
-    const cos=Math.cos(yaw),sin=Math.sin(yaw),sy0=1-squash,sx0=1+squash*.7,tilt=dancing?Math.sin(t*.22)*.16:0;
-    c.save();c.translate(50,122);c.rotate(tilt);c.scale(sx0,sy0);
-    parts(k,step,flap).map(([px,py,pz,r,col])=>({x:px*cos+pz*sin,z:pz*cos-px*sin,y:py,r,col})).sort((a,b)=>a.z-b.z).forEach(q=>{
-      const px=q.x,py=-q.y,g=c.createRadialGradient(px-q.r*.35,py-q.r*.4,q.r*.1,px,py,q.r);
-      g.addColorStop(0,"#ffffff");g.addColorStop(.3,q.col);g.addColorStop(1,q.col);
-      c.fillStyle=q.col===k.belly||q.col==="#ffffff"?q.col:g;c.beginPath();c.arc(px,py,q.r,0,Math.PI*2);c.fill();
-    });
+    const flap=(mode==="wave"||dancing||drag||y>5)?.9+Math.sin(t*.7)*.45:.08+Math.sin(t*.06)*.05;
+    c.setTransform(4,0,0,4,0,0);c.clearRect(0,0,100,130);
+    const sh=Math.max(.3,1-y/300);oval(50,123,28*sh,5*sh,"rgba(0,0,0,.28)");
+    const fx0=Math.sin(yaw),front=Math.cos(yaw),face=front>-.15,w=Math.max(.35,front),H=k.hatColor;
+    const tilt=(dancing?Math.sin(t*.22)*.16:step*.04),breathe=Math.sin(t*.09)*.008;
+    c.save();c.translate(50,122);c.rotate(tilt);c.scale(1+squash*.7,1-squash+breathe);
+    if(roll){c.translate(0,-44);c.rotate(roll);c.translate(0,44);}
+    const cape=()=>shape(`M-18-50Q-38-22-${32+step*3}-6Q0-16 ${32-step*3}-6Q38-22 18-50Z`,H);
+    if(k.extra==="cape"&&face)cape();
+    for(const d of[-1,1]){const lift=Math.max(0,step*d)*7;oval(d*12+fx0*5,-4-lift,11,5.5,soft(d*12+fx0*5,-4-lift,11,k.beak),d*.12);}
+    for(const d of[-1,1]){c.save();c.translate(d*23,-46);c.rotate(-d*flap);shape(`M0-5C${d*12}-2 ${d*13} 16 ${d*8} 27C${d*3} 30 ${d*-3} 18 ${d*-4} 2Z`,soft(d*4,8,18,k.body));c.restore();}
+    const body="M0-92C17-92 25-79 24-64C23-54 31-44 31-28C31-10 18-4 0-4C-18-4-31-10-31-28C-31-44-23-54-24-64C-25-79-17-92 0-92Z";
+    shape(body,soft(0,-52,44,k.body));
+    c.save();c.clip(new Path2D(body));
+    if(face){const bx=fx0*16;oval(bx,-29,21*w,24,soft(bx,-31,26,k.belly,8,-22));oval(bx-7*w,-64,11*w,13,k.belly);oval(bx+7*w,-64,11*w,13,k.belly);oval(bx,-57,13*w,9,k.belly);}
     c.restore();
-    c.font="14px sans-serif";c.textAlign="center";
-    if(fish){c.fillText("🐟",50,fish.y);fish.y+=2.5;if(fish.y>66){fish=null;burst("✨",6);setMode("wave",1500);hop(11);say("Yummy! 😋");playTone(1174,"triangle",0.18);}}
-    if(ball){c.fillStyle="#fff";c.beginPath();c.arc(ball.x,ball.y+30,6,0,Math.PI*2);c.fill();ball.x-=ball.side*6;if((ball.x-50)*ball.side<20){burst("💥",7);vx=-ball.side*9;hop(9);ball=null;say("Hey! Got me! ⚾");playTone(200,"triangle",0.12);}}
-    if(mode==="sleep"&&t%25===0)fx.push({icon:"💤",x:68,y:45,a:1});
-    fx=fx.filter(h=>h.a>0);for(const h of fx){c.globalAlpha=h.a;c.fillText(h.icon,h.x,h.y);h.y-=.7;h.a-=.02;}c.globalAlpha=1;
+    if(k.extra==="cape"&&!face)cape();
+    const shut=mode==="sleep"||(t%190)<6,ex=fx0*20;
+    if(face){
+      for(const d of[-1,1]){const px=ex+d*8.5*w;
+        if(shut){c.strokeStyle="#0b1020";c.lineWidth=1.6;c.lineCap="round";c.beginPath();c.arc(px,-67,3.4,.2,Math.PI-.2);c.stroke();}
+        else{oval(px,-66,4*w,5,"#0b1020");oval(px-1.2*w,-68,1.6*w,1.8,"#ffffff");oval(px+1.4*w,-64,.7*w,.8,"#ffffff");}
+        oval(ex+d*15*w,-57.5,4*w,2.6,"rgba(251,113,133,.6)");}
+      const bx=fx0*23,open=fish&&fish.y>25?4:0;
+      if(open)oval(bx,-53,5*w,4,"#7c2d12");
+      shape(`M${bx-8*w}-59Q${bx}-65 ${bx+8*w}-59Q${bx+3*w}-53 ${bx}-52.5Q${bx-3*w}-53 ${bx-8*w}-59Z`,soft(bx,-59,10,k.beak));
+      if(open)shape(`M${bx-5*w}-52Q${bx} ${-44} ${bx+5*w}-52Q${bx}-50 ${bx-5*w}-52Z`,shade(k.beak,-30));
+      const ring=d=>{c.beginPath();c.ellipse(ex+d*8.5*w,-66,6.5*w,6.5,0,0,7);c.stroke();};
+      c.strokeStyle="#111827";c.lineWidth=1.5;
+      if(k.extra==="glasses"){ring(-1);ring(1);c.beginPath();c.moveTo(ex-2*w,-67);c.lineTo(ex+2*w,-67);c.stroke();}
+      if(k.extra==="shades"){for(const d of[-1,1])shape(`M${ex+d*2*w}-71H${ex+d*16*w}Q${ex+d*16*w}-60 ${ex+d*9*w}-60Q${ex+d*3*w}-61 ${ex+d*2*w}-71Z`,"#0b0b12");c.fillStyle="#0b0b12";c.fillRect(ex-3*w,-71,6*w,2);c.strokeStyle="rgba(255,255,255,.55)";c.beginPath();c.moveTo(ex-12*w,-69);c.lineTo(ex-8*w,-65);c.stroke();}
+      if(k.extra==="mustache")shape(`M${bx}-54Q${bx-7*w}-58 ${bx-14*w}-50Q${bx-6*w}-46 ${bx}-52Q${bx+6*w}-46 ${bx+14*w}-50Q${bx+7*w}-58 ${bx}-54Z`,"#4a2c14");
+      if(k.extra==="bowtie"){const nx=fx0*19;shape(`M${nx}-43L${nx-11*w}-49V-37Z`,H);shape(`M${nx}-43L${nx+11*w}-49V-37Z`,H);oval(nx,-43,3*w,3.4,shade(H,60));}
+    }
+    if(k.scarf){shape("M-25-49Q0-37 25-49L26-42Q0-28-26-42Z",H);const sx=fx0*14+9;if(face){shape(`M${sx}-40L${sx+9}-42L${sx+12+step*2}-18L${sx+3+step*2}-17Z`,shade(H,-25));}}
+    if(k.extra==="phones"){c.strokeStyle="#1f2937";c.lineWidth=4;c.beginPath();c.arc(0,-68,27,Math.PI*1.05,Math.PI*1.95);c.stroke();for(const d of[-1,1])oval(d*25,-65,6.5,10,soft(d*25,-65,10,H));}
+    if(k.hat==="party"){shape("M-13-86L1-116L14-86Q0-81-13-86Z",soft(0,-98,20,H));c.strokeStyle="#ffffff";c.lineWidth=2;c.beginPath();c.moveTo(-8,-96);c.quadraticCurveTo(0,-92,8,-97);c.stroke();oval(1,-116,4.5,4.5,"#ffd84d");}
+    if(k.hat==="beanie"){shape("M-23-78C-23-106 23-106 23-78Z",soft(0,-90,24,H));shape("M-25-81Q0-90 25-81L25-74Q0-82-25-74Z","#ffffff");oval(0,-101,7,7,"#ffffff");}
+    if(k.hat==="crown"){shape("M-17-83L-19-106L-9-95L0-110L9-95L19-106L17-83Q0-89-17-83Z",soft(0,-94,24,"#f4bd1a"));oval(0,-90,3,3,H);for(const[a,b]of[[-19,-106],[0,-110],[19,-106]])oval(a,b,2.6,2.6,"#ffe58a");}
+    if(k.hat==="cap"){shape("M-22-80C-22-103 22-103 22-80Z",soft(0,-90,23,H));oval(fx0*18+9,-80,18,4.5,shade(H,-35));oval(0,-97,3,2.4,"#ffffff");}
+    if(k.hat==="tophat"){oval(0,-87,23,5,"#14141c");shape("M-14-88V-114Q0-119 14-114V-88Q0-84-14-88Z",soft(0,-101,22,"#20202c"));shape("M-14-95Q0-91 14-95V-90Q0-86-14-90Z",H);}
+    if(k.hat==="wizard"){oval(0,-85,27,6,shade(H,-35));shape("M-17-86Q-6-100 8-121Q9-102 17-86Q0-81-17-86Z",soft(0,-100,25,H));icon("star",-2,-96,.7);icon("star",6,-108,.45);}
+    if(k.hat==="halo"){c.strokeStyle="#ffe066";c.lineWidth=3.5;c.shadowColor="#ffe066";c.shadowBlur=10;c.beginPath();c.ellipse(0,-101+Math.sin(t*.1)*2,17,5,0,0,7);c.stroke();c.shadowBlur=0;}
+    c.restore();
+    if(fish){icon("fish",50,fish.y,1);fish.y+=2.5;if(fish.y>66){fish=null;burst("star",6);setMode("wave",1500);hop(11);say("Yummy!");playTone(1174,"triangle",0.18);}}
+    if(ball){oval(ball.x,ball.y+30,6,6,soft(ball.x,ball.y+30,7,"#e8f2ff",20,-40));ball.x-=ball.side*6;if((ball.x-50)*ball.side<20){burst("puff",7);vx=-ball.side*9;hop(9);ball=null;say("Hey! Got me!");playTone(200,"triangle",0.12);}}
+    if(mode==="sleep"&&t%25===0)fx.push({icon:"z",x:70,y:45,a:1});
+    if(k.aura&&k.aura!=="none"&&t%9===0)fx.push({icon:k.aura,x:12+Math.random()*76,y:35+Math.random()*75,a:.95});
+    fx=fx.filter(h=>h.a>0);for(const h of fx){c.globalAlpha=h.a;icon(h.icon,h.x,h.y,h.icon==="z"?1:.9);h.y-=.7;h.a-=.02;}c.globalAlpha=1;
+    const pv=$("pipPreview");if($("win-pip").classList.contains("open")){const g=pv.getContext("2d");g.clearRect(0,0,400,520);g.drawImage(cv,0,0,400,520);$("pipTitle").textContent=k.name;}
   }
   let last=0;
   function loop(now){
@@ -1538,14 +1572,17 @@ if(state.me?.username){$("captchaGate").classList.add("hidden");syncMusic();pull
       if(mode==="walk"&&!still&&y===0&&vy===0){x+=dir*k.speed;if(k.bounce>0&&k.speed>0&&t%16===0)hop(3+k.bounce*5);}
       if(mode==="walk"&&y>0)x+=dir*k.speed;
       if(mode==="dance"&&y===0&&t%9===0)hop(7);
+      if(mode==="moon"&&!still)x-=dir*2;
+      if(mode==="come")x+=(window.innerWidth/2-width()/2-x)*.08;
       x+=vx;y+=vy;if(y>0)vy-=1.3;
       if(y<=0){y=0;if(vy<-1){const hit=-vy;squashV+=Math.min(.16,hit*.012);vy=hit>4?hit*k.bounce*.75:0;if(vy<2)vy=0;}else if(vy<0)vy=0;vx*=.8;if(Math.abs(vx)<.2)vx=0;}
       const top=window.innerHeight-260;if(y>top){y=top;vy=-Math.abs(vy)*k.bounce;}
       if(x<=0||x>=window.innerWidth-56-width()){dir=x<=0?1:-1;vx=-vx*k.bounce;x=clamp(x);}
     }
     squashV-=squash*.28;squashV*=.78;squash+=squashV;squash=Math.max(-.25,Math.min(.3,squash));
-    const target=mode==="walk"&&!drag&&!still?dir*1.2:mode==="dance"?Math.sin(t*.15)*1.3:mode==="sleep"?0:Math.max(-.7,Math.min(.7,(pointerBg.x-(x+width()/2))/300));
+    const target=(mode==="walk"||mode==="moon")&&!drag&&!still?dir*.9:mode==="dance"?Math.sin(t*.15)*1.3:mode==="sleep"?0:Math.max(-.7,Math.min(.7,(pointerBg.x-(x+width()/2))/300));
     yaw+=(target-yaw)*.18;
+    if(flip>0){const f=Math.min(flip,.34);roll-=f*dir;flip-=f;if(flip<=0)roll=0;}
     if(spin>0){const s=Math.min(spin,.45);yaw+=s/.82;spin-=s;}
     el.style.transform=`translate(${x}px,${-y}px)`;
     draw(k);
@@ -1553,13 +1590,27 @@ if(state.me?.username){$("captchaGate").classList.add("hidden");syncMusic();pull
   function fill(){const k=cfg();document.querySelectorAll("[data-pip]").forEach(i=>{if(i.type==="checkbox")i.checked=k[i.dataset.pip];else if(document.activeElement!==i)i.value=k[i.dataset.pip];});}
   document.querySelectorAll("[data-pip]").forEach(i=>i.addEventListener("input",()=>{const key=i.dataset.pip;save({[key]:i.type==="checkbox"?i.checked:i.type==="range"?Number(i.value):i.value});}));
   document.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{setOff(false);acts[b.dataset.act]();});
+  const PRE={Classic:{hat:"none",extra:"none",scarf:false,aura:"none"},Royal:{hat:"crown",extra:"cape",hatColor:"#c0264b",aura:"star",scarf:false},Cool:{hat:"cap",extra:"shades",hatColor:"#111827",scarf:false,aura:"none"},Wizard:{hat:"wizard",extra:"glasses",hatColor:"#6d28d9",aura:"star",scarf:false},Gentleman:{hat:"tophat",extra:"mustache",hatColor:"#b91c1c",scarf:false,aura:"none"},DJ:{hat:"none",extra:"phones",hatColor:"#06b6d4",aura:"bubble",scarf:false},Angel:{hat:"halo",extra:"none",aura:"heart",scarf:false},Cozy:{hat:"beanie",extra:"none",hatColor:"#ea580c",scarf:true,aura:"none"}};
+  const SKINS={Midnight:["#1f2a44","#f8fafc","#f59e0b"],Bubblegum:["#ec6aa8","#fff1f7","#ffb020"],Mint:["#2fae8f","#effff9","#ff9f43"],Galaxy:["#5b3fc4","#efe9ff","#22d3ee"],Sunset:["#e8603c","#fff4e6","#ffd23f"],Sky:["#3b8fe0","#f0f9ff","#fbbf24"],Shadow:["#17171f","#d4d4de","#ef4444"],Snow:["#dbe4f0","#ffffff","#fb923c"]};
+  const look=o=>{save(o);fill();setOff(false);burst("star",10);setMode("wave",1600);hop(9);playTone(988,"sine",0.12);};
+  const mk=(box,label,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;$(box).appendChild(b);return b;};
+  Object.entries(PRE).forEach(([n,o])=>mk("pipPresets",n,()=>look(o)));
+  Object.entries(SKINS).forEach(([n,[body,belly,beak]])=>{const b=mk("pipSkins","",()=>look({body,belly,beak}));b.className="pip-dot";b.title=n;b.setAttribute("aria-label",n);b.style.background=body;});
+  const slotKey=i=>"chev_pip_look_"+(state.me?.username||"guest")+"_"+i,LOOK=["body","belly","beak","hat","hatColor","scarf","extra","aura"];
+  for(const i of[1,2,3]){mk("pipSlots","Wear "+i,()=>{try{const o=JSON.parse(localStorage.getItem(slotKey(i)));if(o)return look(o);}catch{}toast("Slot "+i+" is empty. Tap Save "+i+" first.");});}
+  for(const i of[1,2,3]){mk("pipSlots","Save "+i,()=>{const k=cfg();try{localStorage.setItem(slotKey(i),JSON.stringify(Object.fromEntries(LOOK.map(n=>[n,k[n]]))));toast("Saved look "+i);}catch{toast("Couldn't save on this device");}});}
+  const any=a=>a[Math.random()*a.length|0];
+  $("pipRandom").onclick=()=>{const[body,belly,beak]=any(Object.values(SKINS));look({body,belly,beak,hat:any(["none","party","beanie","crown","cap","tophat","wizard","halo"]),extra:any(["none","glasses","shades","bowtie","phones","cape","mustache"]),aura:any(["none","star","heart","bubble"]),scarf:Math.random()<.3,hatColor:any(["#3b82f6","#ef4444","#8b5cf6","#10b981","#f59e0b"])});};
+  $("pipPhoto").onclick=()=>{const a=document.createElement("a");a.download="pip.png";a.href=cv.toDataURL("image/png");a.click();};
+  $("pipSayForm").onsubmit=e=>{e.preventDefault();const v=$("pipSayIn").value.trim();if(!v)return;setOff(false);say(v);setMode("wave",1500);hop(8);$("pipSayIn").value="";};
+  document.querySelectorAll("#win-pip [data-open]").forEach(b=>b.onclick=()=>focusApp(b.dataset.open));
   $("pipResetBtn").onclick=()=>{save(DEF);fill();say("Good as new!");};
   $("win-pip").addEventListener("pointerenter",fill);
   setInterval(()=>{if(!$("win-pip").contains(document.activeElement))fill();},1000);fill();
   function setOff(off){el.classList.toggle("off",off);try{localStorage.setItem("chev_buddy_off",off?"1":"");}catch{}}
-  $("buddyBtn").onclick=()=>{const off=!el.classList.contains("off");setOff(off);if(!off)say("I'm back! 🐧");};
+  $("buddyBtn").onclick=()=>{const off=!el.classList.contains("off");setOff(off);if(!off)say("I'm back!");};
   try{if(localStorage.getItem("chev_buddy_off"))setOff(true);}catch{}
-  requestAnimationFrame(loop);say(`Hi, I'm ${cfg().name}! Tap me 🐧`);
+  requestAnimationFrame(loop);say(`Hi, I'm ${cfg().name}! Tap me.`);
 })();
 
 /* ================= SNOWBALL FIGHT (multiplayer) ================= */
@@ -1896,7 +1947,7 @@ const put=(k,v)=>{try{localStorage.setItem(k+"_"+user(),JSON.stringify(v))}catch
 // Pip on/off
 const pipBtn=document.createElement("button");pipBtn.type="button";pipBtn.id="pipSwitch";pipBtn.style.padding="0 10px";
 $("urlRow").insertBefore(pipBtn,$("music"));
-const pipText=()=>pipBtn.textContent=$("buddy").classList.contains("off")?"🐧 Off":"🐧 On";
+const pipText=()=>pipBtn.textContent=$("buddy").classList.contains("off")?"Pip Off":"Pip On";
 pipBtn.onclick=()=>{$("buddyBtn").click();pipText()};$("buddyBtn").addEventListener("click",pipText);pipText();
 // planner
 function tasks(){const l=get("chev_tasks");$("taskList").innerHTML=l.map((t,i)=>`<div class="card" style="flex-direction:row;align-items:center"><input type="checkbox" data-tk="${i}" style="width:auto" ${t.done?"checked":""}><b style="flex:1;${t.done?"text-decoration:line-through;opacity:.5":""}">${esc(t.name)}</b><span class="muted">${esc(t.due)}</span><button class="btn mini" data-del="${i}" type="button">×</button></div>`).join("")||'<div class="muted">Nothing due. Nice!</div>'}
@@ -2092,7 +2143,7 @@ $("tpGo").onclick=()=>{T.n+=T.p;write("chev_tap",T);tp()};$("tpUp").onclick=()=>
 setInterval(()=>{if(cur!==who()){cur=who();T=read("chev_tap",{n:0,p:1});tp()}},1000);tp();
 })();
 </script>
-<style>#lilPip{position:fixed;left:0;bottom:6px;width:52px;height:68px;z-index:89;pointer-events:auto;cursor:pointer;filter:hue-rotate(60deg) saturate(1.3)}</style>
+<style>#lilPip{position:fixed;left:0;bottom:6px;width:52px;height:68px;z-index:89;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 2px 3px #0006)}</style>
 <canvas id="lilPip" width="104" height="136" title="Lil Pip"></canvas>
 <script>
 /* ===== UPDATE 4: Lil Pip, care, fish catch, talk ===== */
@@ -2110,35 +2161,48 @@ lil.onclick=()=>{hop=30;toast(["Lil Pip: peep!","Lil Pip: again! again!","Lil Pi
 const fresh=()=>({food:70,fun:70,love:70,rest:70,xp:0,log:[],at:Date.now()});
 let cur,C;const load=()=>{cur=who();try{C={...fresh(),...JSON.parse(localStorage.getItem("chev_care_"+cur)||"{}")}}catch{C=fresh()}};
 const save=()=>{try{localStorage.setItem("chev_care_"+cur,JSON.stringify(C))}catch{}};
-const BARS=[["food","🐟 Food"],["fun","⚽ Fun"],["love","💙 Love"],["rest","💤 Energy"]];
+const BARS=[["food","Food"],["fun","Fun"],["love","Love"],["rest","Energy"]];
 function paint(){const lv=1+(C.xp/50|0),low=BARS.filter(([k])=>C[k]<30);
  $("careLv").textContent=`Level ${lv} · ${low.length?"Pip needs you":"Pip is happy"}`;
  $("careBars").innerHTML=BARS.map(([k,n])=>`<div>${n} ${Math.round(C[k])}%<div style="height:12px;border-radius:9px;background:#2b3146"><div style="height:100%;border-radius:9px;width:${C[k]}%;background:${C[k]<30?"#fb7185":"#5fd9a8"}"></div></div></div>`).join("");
  $("careLog").innerHTML=C.log.map(l=>`<div class="card">${esc(l)}</div>`).join("")||'<div class="muted">Nothing yet today.</div>'}
 function tick(){const now=Date.now(),mins=(now-C.at)/60000;C.at=now;for(const[k]of BARS)C[k]=Math.max(0,C[k]-mins*.25);save();paint()}
-function gain(k,n,note,xp=5){const before=C.xp/50|0;C[k]=Math.min(100,C[k]+n);C.xp+=xp;C.log=[`${new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})} · ${note}`,...C.log].slice(0,8);if((C.xp/50|0)>before){toast("Pip leveled up! 🎉");act("dance")}save();paint()}
+function gain(k,n,note,xp=5){const before=C.xp/50|0;C[k]=Math.min(100,C[k]+n);C.xp+=xp;C.log=[`${new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})} · ${note}`,...C.log].slice(0,8);if((C.xp/50|0)>before){toast("Pip leveled up!");act("dance")}save();paint()}
 let ready=0;document.querySelectorAll("[data-care]").forEach(b=>b.onclick=()=>{if(Date.now()<ready)return;ready=Date.now()+1500;const k=b.dataset.care;
  if(k==="feed"){act("feed");gain("food",20,"Ate a fish")}if(k==="play"){act("jump");gain("fun",20,"Played ball");C.rest=Math.max(0,C.rest-5)}if(k==="hug"){act("spin");gain("love",20,"Got a hug")}if(k==="nap"){act("sleep");gain("rest",30,"Took a nap")}});
 load();tick();setInterval(()=>{if(cur!==who())load();tick()},5000);
 // fish catch
 const cv=$("fishCv"),c=cv.getContext("2d");let px=200,items=[],score=0,left=0,run;
-const draw=()=>{c.clearRect(0,0,400,300);c.textAlign="center";c.font="30px sans-serif";items.forEach(i=>c.fillText(i.e,i.x,i.y));c.font="46px sans-serif";c.fillText("🐧",px,285)};
+const draw=()=>{c.clearRect(0,0,400,300);items.forEach(i=>{c.save();c.translate(i.x,i.y);if(i.e==="fish"){c.fillStyle="#5cc8ff";c.fill(new Path2D("M-16 0Q-2-13 12 0Q-2 13-16 0ZM9 0L20-10V10Z"));c.fillStyle="#0b1020";c.beginPath();c.arc(-8,-2,2,0,7);c.fill();}else{c.fillStyle="#8b93a7";c.fill(new Path2D("M-14 6L-9-9L5-13L15-2L11 11L-5 12Z"));}c.restore();});c.drawImage($("buddyCanvas"),px-34,212,68,88)};
 const move=e=>{const r=cv.getBoundingClientRect();px=Math.max(24,Math.min(376,(e.clientX-r.left)*400/r.width));draw()};
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);move(e)};cv.onpointermove=move;
 $("fishGo").onclick=()=>{clearInterval(run);items=[];score=0;left=900;run=setInterval(()=>{if(!$("win-fish").classList.contains("open"))return clearInterval(run);
- if(--left%24===0)items.push({x:30+Math.random()*340,y:0,e:Math.random()<.8?"🐟":"🪨"});
- items=items.filter(i=>{i.y+=3.5;if(i.y>250&&Math.abs(i.x-px)<34){const good=i.e==="🐟";score=Math.max(0,score+(good?1:-2));playTone(good?900:160,"triangle",.08);return false}return i.y<310});
+ if(--left%24===0)items.push({x:30+Math.random()*340,y:0,e:Math.random()<.8?"fish":"rock"});
+ items=items.filter(i=>{i.y+=3.5;if(i.y>250&&Math.abs(i.x-px)<34){const good=i.e==="fish";score=Math.max(0,score+(good?1:-2));playTone(good?900:160,"triangle",.08);return false}return i.y<310});
  $("fishInfo").textContent=`Fish ${score} · ${Math.ceil(left/30)}s`;draw();
  if(left<=0){clearInterval(run);$("fishInfo").textContent=`You caught ${score} fish!`;if(score)gain("food",score*2,`Caught ${score} fish`,score)}},33)};
 draw();
 // talk
-const R=[[/hi|hey|hello/,"Hiii! I was waiting for you!"],[/how are|you ok/,()=>C.food<30?"Kinda hungry...":C.rest<30?"So sleepy...":"I'm great! You?"],[/joke/,"Why don't penguins like talking to strangers? They find it hard to break the ice."],[/fact/,"Penguins are birds that swim way better than they walk."],[/sad|bad day|upset/,"I'm sorry it's rough. I'm here. Maybe tell someone you trust too."],[/love|cute/,"Aww, I love you too! 💙"],[/dance/,()=>{act("dance");return"Watch this!"}],[/spin/,()=>{act("spin");return"Wheee!"}],[/name/,()=>`I'm ${document.querySelector('[data-pip="name"]').value||"Pip"}!`],[/lil/,"Lil Pip copies everything I do."],[/bye|night/,"Bye bye! Come back soon!"]];
+const R=[[/hi|hey|hello/,"Hiii! I was waiting for you!"],[/how are|you ok/,()=>C.food<30?"Kinda hungry...":C.rest<30?"So sleepy...":"I'm great! You?"],[/joke/,"Why don't penguins like talking to strangers? They find it hard to break the ice."],[/fact/,"Penguins are birds that swim way better than they walk."],[/sad|bad day|upset/,"I'm sorry it's rough. I'm here. Maybe tell someone you trust too."],[/love|cute/,"Aww, I love you too!"],[/dance/,()=>{act("dance");return"Watch this!"}],[/spin/,()=>{act("spin");return"Wheee!"}],[/name/,()=>`I'm ${document.querySelector('[data-pip="name"]').value||"Pip"}!`],[/lil/,"Lil Pip copies everything I do."],[/bye|night/,"Bye bye! Come back soon!"]];
 const line=(t,me)=>{const d=document.createElement("div");d.className="card";d.style.cssText=me?"align-self:flex-end;background:#3b4a78":"align-self:flex-start";d.textContent=t;$("talkLog").appendChild(d);$("talkLog").scrollTop=1e6};
-function say(t){line(t,true);const m=R.find(([re])=>re.test(t.toLowerCase())),a=m?(typeof m[1]==="function"?m[1]():m[1]):["Peep?","Tell me more!","Ooh, okay!"][Math.random()*3|0];setTimeout(()=>{line("🐧 "+a);playTone(1000,"sine",.1)},400)}
+function say(t){line(t,true);const m=R.find(([re])=>re.test(t.toLowerCase())),a=m?(typeof m[1]==="function"?m[1]():m[1]):["Peep?","Tell me more!","Ooh, okay!"][Math.random()*3|0];setTimeout(()=>{line("Pip: "+a);playTone(1000,"sine",.1)},400)}
 ["Hi!","How are you?","Tell a joke","Penguin fact","Dance"].forEach(t=>{const b=document.createElement("button");b.type="button";b.className="btn mini";b.textContent=t;b.onclick=()=>say(t);$("talkQuick").appendChild(b)});
 $("talkForm").onsubmit=e=>{e.preventDefault();const t=$("talkIn").value.trim();if(t){say(t);$("talkIn").value=""}};
 })();
 </script>
+<style>
+#win-pip .win-body>*{flex:0 0 auto}
+.pip-stage{display:flex;flex-direction:column;align-items:center;padding:10px;border-radius:20px;background:radial-gradient(circle at 50% 75%,#8fd8ff 0,#6d5ce8 45%,#2a1f5c 100%);box-shadow:inset 0 0 30px #0005}
+.pip-stage canvas{width:120px;height:156px}.pip-stage strong{font-size:20px;color:#fff;text-shadow:0 2px 6px #0008}
+.pip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.pip-grid button,.pip-nav button{border:0;border-radius:14px;padding:11px 8px;font:700 13px inherit;font-family:inherit;color:#fff;background:linear-gradient(160deg,#7c6cf6,#4b3fb8);box-shadow:0 3px 0 #2b2270;cursor:pointer}
+.pip-grid button:nth-child(4n+2),.pip-nav button:nth-child(2){background:linear-gradient(160deg,#ff7ab0,#d0407a);box-shadow:0 3px 0 #86204a}
+.pip-grid button:nth-child(4n+3),.pip-nav button:nth-child(3){background:linear-gradient(160deg,#38c8e8,#1680ad);box-shadow:0 3px 0 #0b4e6c}
+.pip-grid button:nth-child(4n){background:linear-gradient(160deg,#ffb244,#d97a12);box-shadow:0 3px 0 #8a4a06}
+.pip-grid button:active,.pip-nav button:active{transform:translateY(3px);box-shadow:none}
+.pip-nav button{flex:1}
+.pip-dot{width:38px;height:38px;border-radius:50%;border:3px solid #fff;cursor:pointer}
+</style>
 </body>
 </html>
   ]]></script>
