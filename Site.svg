@@ -336,6 +336,33 @@
 </style>
 </head>
 <body>
+<style>
+#boot{position:fixed;inset:0;z-index:100000;display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;gap:12px 44px;padding:16px;overflow:hidden;cursor:pointer;color:#eef4ff;font-family:system-ui,sans-serif;background:radial-gradient(circle at 50% 120%,#2b6f7a,#1d2450 45%,#0c0f1f 80%);transition:opacity .6s,transform .6s,visibility .6s;animation:bootFail .1s 9s forwards}
+#boot.done{opacity:0;transform:scale(1.08);visibility:hidden}
+@keyframes bootFail{to{visibility:hidden;opacity:0}}
+#boot i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{from{opacity:.1}to{opacity:.9;transform:translateY(-8px)}}
+.bootOrb{position:relative;width:170px;height:170px;display:grid;place-items:center}
+.bootOrb span{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:#8fe3d0;border-right-color:#8fe3d066;animation:turn 1.6s linear infinite}
+.bootOrb span:nth-child(2){inset:12px;border-top-color:#c3b4ff;border-right-color:#c3b4ff55;animation-duration:2.4s;animation-direction:reverse}
+.bootOrb span:nth-child(3){inset:24px;border-top-color:#ffc2d1;border-right-color:#ffc2d155;animation-duration:3.2s}
+@keyframes turn{to{transform:rotate(360deg)}}
+.bootOrb canvas{width:80px;height:104px;animation:bob 1s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-9px)}}
+.bootSide{width:min(290px,100%);display:flex;flex-direction:column;gap:9px}
+.bootSide h1{margin:0;font-size:38px;letter-spacing:2px;background:linear-gradient(90deg,#8fe3d0,#c3b4ff,#ffc2d1,#8fe3d0);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+#bootList{display:flex;flex-direction:column;gap:5px;font-size:13px;min-height:94px}
+#bootList div{display:flex;justify-content:space-between;gap:8px;opacity:.35;transition:.25s}
+#bootList div.run,#bootList div.ok,#bootList div.no{opacity:1}
+#bootList .ok b{color:#8fe3d0}#bootList .no b{color:#ffc2a1}
+.bootBar{height:9px;border-radius:9px;background:#ffffff1c;overflow:hidden}
+.bootBar u{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#8fe3d0,#c3b4ff,#ffc2d1);transition:width .35s}
+.bootSide small{opacity:.6;display:flex;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){#boot *{animation:none!important}}
+</style>
+<div id="boot" role="status"><div class="bootOrb"><span></span><span></span><span></span><canvas id="bootPip" width="320" height="416"></canvas></div><div class="bootSide"><h1>chev.</h1><div id="bootList"></div><div class="bootBar"><u id="bootFill"></u></div><small><span id="bootTip">Waking Pip up</span><span>tap to skip</span></small></div></div>
+
 <div class="wallpaper"></div>
 <audio id="bgMusic" loop preload="auto"></audio>
 
@@ -551,7 +578,7 @@
       <div class="setting-row"><strong>Hat</strong><select data-pip="hat" style="width:160px"><option value="wizard">Wizard</option><option value="halo">Halo</option><option value="party">Party</option><option value="crown">Crown</option><option value="cap">Cap</option><option value="tophat">Top hat</option><option value="beanie">Beanie</option><option value="none">None</option></select></div>
       <div class="setting-row"><strong>Extra</strong><select data-pip="extra" style="width:160px"><option value="none">None</option><option value="glasses">Glasses</option><option value="cape">Cape</option><option value="mustache">Mustache</option><option value="shades">Shades</option><option value="bowtie">Bow tie</option><option value="phones">Headphones</option></select></div>
       <div class="setting-row"><strong>Aura</strong><select data-pip="aura" style="width:160px"><option value="none">None</option><option value="star">Sparkles</option><option value="heart">Hearts</option><option value="bubble">Bubbles</option></select></div>
-      <div class="setting-row"><strong>Lil Pip</strong><input data-pip="lil" type="checkbox" style="width:auto" /></div>
+      <div class="setting-row"><strong>Pip Jr</strong><input data-pip="lil" type="checkbox" style="width:auto" /></div>
       <div class="setting-row"><strong>Accent color</strong><input data-pip="hatColor" type="color" style="width:60px;padding:2px" /></div>
       <div class="setting-row"><strong>Scarf</strong><input data-pip="scarf" type="checkbox" style="width:auto" /></div>
       <div class="setting-row"><strong>Size</strong><input data-pip="size" type="range" min="0.6" max="1.5" step="0.1" style="width:160px" /></div>
@@ -601,6 +628,11 @@ Burgers</textarea><button class="btn pri" id="whlGo" type="button">Pick for me</
   <section class="win" id="win-care" data-app="care" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Pip Care</span></div><div class="win-body" style="padding:12px;gap:10px;overflow-y:auto"><strong id="careLv" style="text-align:center;font-size:20px"></strong><div id="careBars" class="col"></div><div class="padgrid" style="grid-template-columns:repeat(4,1fr)"><button class="bigpad" data-care="feed" type="button">Feed</button><button class="bigpad" data-care="play" type="button">Play</button><button class="bigpad" data-care="hug" type="button">Hug</button><button class="bigpad" data-care="nap" type="button">Nap</button></div><strong>Pip's diary</strong><div id="careLog" class="col"></div></div></section>
   <section class="win" id="win-fish" data-app="fish" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Fish Catch</span></div><div class="win-body" style="padding:12px;gap:10px;overflow-y:auto"><div class="row" style="justify-content:center"><span class="badge" id="fishInfo">Drag Pip to catch fish</span><button class="btn mini pri" id="fishGo" type="button">Start</button></div><canvas id="fishCv" width="400" height="300" style="width:100%;max-width:440px;margin:auto;border-radius:16px;background:#12365a;touch-action:none;flex:0 0 auto"></canvas></div></section>
   <section class="win" id="win-ptalk" data-app="ptalk" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Talk to Pip</span></div><div class="win-body" style="padding:12px;gap:10px;overflow-y:auto"><div id="talkLog" class="col" style="flex:1;min-height:80px;overflow-y:auto"></div><div class="row" id="talkQuick"></div><form id="talkForm" class="row"><input id="talkIn" placeholder="Say something to Pip" maxlength="80" autocomplete="off" style="flex:1"/><button class="btn pri mini" type="submit">Say</button></form></div></section>
+  <section class="win" id="win-sounds" data-app="sounds" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Chill Sounds</span></div><div class="win-body" style="padding:12px;gap:10px;overflow-y:auto"><div class="chill-host" data-chill="sounds"></div></div></section>
+  <section class="win" id="win-breathe" data-app="breathe" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Breathe</span></div><div class="win-body" style="padding:12px;gap:10px;overflow-y:auto"><div class="chill-host" data-chill="breathe"></div></div></section>
+  <section class="win" id="win-zen" data-app="zen" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Zen Garden</span></div><div class="win-body" style="padding:12px;gap:10px;overflow-y:auto"><div class="chill-host" data-chill="zen"></div></div></section>
+  <section class="win" id="win-bubbles" data-app="bubbles" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Bubble Wrap</span></div><div class="win-body" style="padding:12px;gap:10px;overflow-y:auto"><div class="chill-host" data-chill="bubbles"></div></div></section>
+  <section class="win" id="win-tank" data-app="tank" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Aquarium</span></div><div class="win-body" style="padding:12px;gap:10px;overflow-y:auto"><div class="chill-host" data-chill="tank"></div></div></section>
   <!-- Full Settings -->
   <section class="win" id="win-settings" data-app="settings" style="left:195px;top:66px;width:720px;height:490px">
     <div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Settings</span><span class="win-tag" id="settingsSavedBadge">guest</span></div>
@@ -698,7 +730,7 @@ const AI_WINDOW_MS = 24 * 60 * 60 * 1000;
 const AI_QUOTA_LOCAL_KEY = "chev_ai_quota_v1";
 
 const APPS = [
-  { id: "home", title: "Home" }, { id: "care", title: "Pip Care" }, { id: "fish", title: "Fish Catch" }, { id: "ptalk", title: "Talk to Pip" }, { id: "piano", title: "Piano" }, { id: "whack", title: "Whack" }, { id: "simon", title: "Simon" }, { id: "rps", title: "Rock Paper" }, { id: "math", title: "Math Quiz" }, { id: "stopwatch", title: "Stopwatch" }, { id: "wheel", title: "Picker" }, { id: "tapper", title: "Tapper" }, { id: "weather", title: "Weather" }, { id: "clock", title: "World Clock" }, { id: "habits", title: "Habits" }, { id: "grades", title: "Grades" }, { id: "count", title: "Countdowns" }, { id: "g2048", title: "2048" }, { id: "typing", title: "Typing Test" }, { id: "palette", title: "Colors" }, { id: "ideas", title: "Idea Box" }, { id: "planner", title: "Planner" }, { id: "focus", title: "Focus" }, { id: "draw", title: "Draw" }, { id: "cards", title: "Flashcards" }, { id: "pass", title: "Passwords" }, { id: "memory", title: "Memory" }, { id: "react", title: "Reaction" }, { id: "ttt", title: "Tic Tac Toe" }, { id: "pip", title: "Pip Studio" }, { id: "snow", title: "Ball Battle" }, { id: "store", title: "Store" }, { id: "files", title: "Files" },
+  { id: "home", title: "Home" }, { id: "sounds", title: "Chill Sounds" }, { id: "breathe", title: "Breathe" }, { id: "zen", title: "Zen Garden" }, { id: "bubbles", title: "Bubble Wrap" }, { id: "tank", title: "Aquarium" }, { id: "care", title: "Pip Care" }, { id: "fish", title: "Fish Catch" }, { id: "ptalk", title: "Talk to Pip" }, { id: "piano", title: "Piano" }, { id: "whack", title: "Whack" }, { id: "simon", title: "Simon" }, { id: "rps", title: "Rock Paper" }, { id: "math", title: "Math Quiz" }, { id: "stopwatch", title: "Stopwatch" }, { id: "wheel", title: "Picker" }, { id: "tapper", title: "Tapper" }, { id: "weather", title: "Weather" }, { id: "clock", title: "World Clock" }, { id: "habits", title: "Habits" }, { id: "grades", title: "Grades" }, { id: "count", title: "Countdowns" }, { id: "g2048", title: "2048" }, { id: "typing", title: "Typing Test" }, { id: "palette", title: "Colors" }, { id: "ideas", title: "Idea Box" }, { id: "planner", title: "Planner" }, { id: "focus", title: "Focus" }, { id: "draw", title: "Draw" }, { id: "cards", title: "Flashcards" }, { id: "pass", title: "Passwords" }, { id: "memory", title: "Memory" }, { id: "react", title: "Reaction" }, { id: "ttt", title: "Tic Tac Toe" }, { id: "pip", title: "Pip Studio" }, { id: "snow", title: "Ball Battle" }, { id: "store", title: "Store" }, { id: "files", title: "Files" },
   { id: "console", title: "Console" }, { id: "ai", title: "chev AI" }, { id: "chat", title: "Chat" },
   { id: "browser", title: "Browser" }, { id: "games", title: "Games" }, { id: "work", title: "Work" },
   { id: "shop", title: "Shop" }, { id: "vault", title: "Vault" }, { id: "spin", title: "Spin" },
@@ -716,6 +748,11 @@ const STORE_CATALOG = [
 ];
 
 const ICON_PATHS = {
+  sounds: '<path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 010 6M19 6a8 8 0 010 12"/>',
+  breathe: '<path d="M12 4a8 8 0 100 16 8 8 0 000-16zM12 9a3 3 0 100 6 3 3 0 000-6z"/>',
+  zen: '<path d="M3 7c4-4 6 4 9 0s5 4 9 0M3 13c4-4 6 4 9 0s5 4 9 0M3 19c4-4 6 4 9 0s5 4 9 0"/>',
+  bubbles: '<path d="M8 4a4 4 0 100 8 4 4 0 000-8zM17 11a3 3 0 100 6 3 3 0 000-6zM8 15a3 3 0 100 6 3 3 0 000-6z"/>',
+  tank: '<path d="M3 12c4-7 11-7 14 0-3 7-10 7-14 0zM17 12l4-4v8z"/>',
   care: '<path d="M12 20C3 14 4 5 9 5c2 0 3 2 3 2s1-2 3-2c5 0 6 9-3 15z"/>',
   fish: '<path d="M3 12c4-7 11-7 14 0-3 7-10 7-14 0zM17 12l4-4v8zM7 11h.1"/>',
   ptalk: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
@@ -1459,7 +1496,8 @@ if(state.me?.username){$("captchaGate").classList.add("hidden");syncMusic();pull
   let x=40,y=0,vx=0,vy=0,dir=1,yaw=0,mode="walk",until=0,t=0,fx=[],drag=null,sayTimer,holdTimer,squash=0,squashV=0,spin=0,roll=0,flip=0,lastTap=0,ball=null,fish=null;
   const scale=()=>cfg().size*(window.innerHeight<520||window.innerWidth<760?0.65:1);
   const width=()=>100*scale();
-  const clamp=v=>Math.max(0,Math.min(window.innerWidth-56-width(),v));
+  const edge=()=>$("side")?.offsetWidth||0;
+  const clamp=v=>Math.max(edge(),Math.min(window.innerWidth-56-width(),v));
   const pick=a=>a[Math.random()*a.length|0];
   function say(m){bubble.textContent=m;bubble.classList.add("on");clearTimeout(sayTimer);sayTimer=setTimeout(()=>bubble.classList.remove("on"),2200);}
   function burst(icon,n=5){for(let i=0;i<n;i++)fx.push({icon,x:20+Math.random()*55,y:35+Math.random()*30,a:1});}
@@ -1577,7 +1615,7 @@ if(state.me?.username){$("captchaGate").classList.add("hidden");syncMusic();pull
       x+=vx;y+=vy;if(y>0)vy-=1.3;
       if(y<=0){y=0;if(vy<-1){const hit=-vy;squashV+=Math.min(.16,hit*.012);vy=hit>4?hit*k.bounce*.75:0;if(vy<2)vy=0;}else if(vy<0)vy=0;vx*=.8;if(Math.abs(vx)<.2)vx=0;}
       const top=window.innerHeight-260;if(y>top){y=top;vy=-Math.abs(vy)*k.bounce;}
-      if(x<=0||x>=window.innerWidth-56-width()){dir=x<=0?1:-1;vx=-vx*k.bounce;x=clamp(x);}
+      if(x<=edge()||x>=window.innerWidth-56-width()){dir=x<=edge()?1:-1;vx=-vx*k.bounce;x=clamp(x);}
     }
     squashV-=squash*.28;squashV*=.78;squash+=squashV;squash=Math.max(-.25,Math.min(.3,squash));
     const target=(mode==="walk"||mode==="moon")&&!drag&&!still?dir*.9:mode==="dance"?Math.sin(t*.15)*1.3:mode==="sleep"?0:Math.max(-.7,Math.min(.7,(pointerBg.x-(x+width()/2))/300));
@@ -1904,17 +1942,19 @@ console.log([...box.querySelectorAll("button")].length);
 (()=>{
 const q=id=>document.getElementById(id),desk=q("desktop"),toys=q("toys");
 const bar=document.createElement("div");bar.id="urlRow";bar.innerHTML='<button type="button" id="homeBtn">⌂ Home</button><span id="clock"></span><button type="button" id="extraBtn" title="Extras">✦</button><button type="button" id="music"></button>';document.body.appendChild(bar);
-const wrap=document.createElement("div");wrap.id="folders";wrap.innerHTML='<h1 id="greet"></h1><div id="widgets"></div><h2>Folders</h2><div id="fgrid"></div><h2>Recently opened</h2><div id="recent"></div>';desk.appendChild(wrap);
+const wrap=document.createElement("div");wrap.id="folders";wrap.innerHTML='<div id="homeTab"><h1 id="greet"></h1><div id="widgets"></div><div id="recent"></div></div><div id="tabPane" hidden><h1 id="tabName"></h1><div id="tabApps"></div></div>';desk.appendChild(wrap);
+const side=document.createElement("nav");side.id="side";document.body.appendChild(side);
 const sheet=document.createElement("div");sheet.id="sheet";sheet.innerHTML='<div id="sheetBox"><div id="sheetHead"><span id="sheetName"></span><button type="button" class="btn mini" id="sheetX">Close</button></div><div id="sheetApps"></div></div>';document.body.appendChild(sheet);
 const FOLDERS=[
- ["Pip","#7fe3ff",["pip","care","fish","ptalk"],[]],
- ["Games","#ff7a90",["games","whack","simon","rps","tapper","g2048","memory","react","ttt","typing","snow","spin","dice"],["Party Snake"]],
- ["School","#6ea8ff",["math","planner","focus","cards","grades","habits","count","notes","calc","converter"],[]],
- ["Tools","#5fd9a8",["browser","files","console","tools","pass","timer","stopwatch","wheel","weather","clock"],[]],
- ["Create","#ffb85c",["piano","draw","palette","sound","mood"],["Fireworks","2027 Fortune","Resolutions"]],
- ["Social","#c792ff",["chat","ai","profile","ideas"],[]],
- ["My Stuff","#ffe066",["shop","vault","work","store"],[]],
- ["System","#aab3c5",["settings","home","welcome","owner"],[]]];
+ ["Chill","#a8d5c8",["sounds","breathe","zen","bubbles","tank"],[]],
+ ["Pip","#a9cfe0",["pip","care","fish","ptalk"],[]],
+ ["Games","#dfb0b8",["games","whack","simon","rps","tapper","g2048","memory","react","ttt","typing","snow","spin","dice"],["Party Snake"]],
+ ["School","#aab9dc",["math","planner","focus","cards","grades","habits","count","notes","calc","converter"],[]],
+ ["Tools","#a9cbb4",["browser","files","console","tools","pass","timer","stopwatch","wheel","weather","clock"],[]],
+ ["Create","#dcc3a3",["piano","draw","palette","sound","mood"],["Fireworks","2027 Fortune","Resolutions"]],
+ ["Social","#c3b4da",["chat","ai","profile","ideas"],[]],
+ ["My Stuff","#d9d2a6",["shop","vault","work","store"],[]],
+ ["System","#b4bac6",["settings","home","welcome","owner"],[]]];
 function appsIn([name,,ids,extra]){
  const list=ids.map(id=>APPS.find(a=>a.id===id)).filter(a=>a&&(!a.ownerOnly||isOwner())).map(a=>({name:a.title,icon:appIconSvg(a.id),run:()=>focusApp(a.id)}));
  for(const b of q("desktopIcons").querySelectorAll(".desk-icon")){const label=b.querySelector("span").textContent;if(extra.includes(label))list.push({name:label,icon:b.querySelector(".desk-ic-box").innerHTML,run:()=>b.click()})}
@@ -1923,14 +1963,17 @@ function appsIn([name,,ids,extra]){
  return list;
 }
 const shut=()=>sheet.classList.remove("on");
-function openFolder(f){q("sheetName").textContent=f[0];const g=q("sheetApps");g.innerHTML="";g.style.setProperty("--c",f[1]);
- for(const a of appsIn(f)){const b=document.createElement("button");b.type="button";b.className="app";b.innerHTML=`<span class="fi">${a.icon}</span><span>${esc(a.name)}</span>`;b.onclick=e=>{e.stopPropagation();shut();a.run()};g.appendChild(b)}
- sheet.classList.add("on")}
+let tab="Home";
+function showTab(n){const f=FOLDERS.find(x=>x[0]===n);tab=f?n:"Home";q("homeTab").hidden=!!f;q("tabPane").hidden=!f;
+ side.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));desk.scrollTop=0;
+ if(!f)return;q("tabName").textContent=n;const g=q("tabApps");g.innerHTML="";g.style.setProperty("--c",f[1]);
+ for(const a of appsIn(f)){const b=document.createElement("button");b.type="button";b.className="app";b.innerHTML=`<span class="fi">${a.icon}</span><span>${esc(a.name)}</span>`;b.onclick=e=>{e.stopPropagation();a.run()};g.appendChild(b)}}
 let drawn="";
-function render(){const data=FOLDERS.map(f=>[f,appsIn(f)]),key=data.map(d=>d[1].map(a=>a.name).join()).join("|");if(key===drawn)return;drawn=key;const g=q("fgrid");g.innerHTML="";
- for(const[f,list]of data){const b=document.createElement("button");b.type="button";b.className="folder";b.style.setProperty("--c",f[1]);b.innerHTML=`<span class="peek">${list.slice(0,4).map(a=>`<i>${a.icon}</i>`).join("")}</span><b>${f[0]}</b><small>${list.length} apps</small>`;b.onclick=()=>openFolder(f);g.appendChild(b)}}
+function render(){const key=FOLDERS.map(f=>appsIn(f).map(a=>a.name).join()).join("|");if(key===drawn)return;drawn=key;side.innerHTML="";
+ for(const[n,c]of[["Home","#dbe6ff"],...FOLDERS]){const b=document.createElement("button");b.type="button";b.dataset.tab=n;b.textContent=n;b.style.setProperty("--c",c);b.onclick=()=>{goHome();showTab(n)};side.appendChild(b)}
+ showTab(tab)}
 const goHome=()=>{shut();document.querySelectorAll(".win.open").forEach(w=>closeApp(w.dataset.app))};
-q("homeBtn").onclick=goHome;q("sheetX").onclick=shut;sheet.onclick=e=>{if(e.target===sheet)shut()};
+q("homeBtn").onclick=()=>{goHome();showTab("Home")};q("sheetX").onclick=shut;sheet.onclick=e=>{if(e.target===sheet)shut()};
 q("extraBtn").onclick=()=>toys.classList.toggle("on");
 for(const[t,f]of[["shuffle theme",()=>{const b=[...document.querySelectorAll("#box100 button")].slice(0,20);b[Math.random()*b.length|0]?.click()}],["full screen",()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()]]){const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=t;b.onclick=f;toys.appendChild(b)}
 function tick(){const n=new Date(),h=n.getHours();q("clock").textContent=n.toLocaleString([],{weekday:"short",hour:"numeric",minute:"2-digit"});q("greet").textContent=(h<12?"Good morning":h<18?"Good afternoon":"Good evening")+(state.me?", "+state.me.username:"");render()}
@@ -2095,16 +2138,16 @@ const who=()=>normalizeUsername(state.me?.username||"guest");
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k+"_"+who()))??d}catch{return d}};
 const write=(k,v)=>{try{localStorage.setItem(k+"_"+who(),JSON.stringify(v))}catch{}};
 // widgets
-const W=[["#ffd166","focus"],["#8ecbff","planner"],["#8ff0c0","habits"],["#ffa3b5","count"]];
+const W=[["#d9d2a6","focus"],["#aab9dc","planner"],["#a9cbb4","habits"],["#dfb0b8","count"]];
 W.forEach(([c,id])=>{const b=document.createElement("button");b.type="button";b.className="wg";b.id="wg-"+id;b.style.background=c;b.onclick=()=>focusApp(id);$("widgets").appendChild(b)});
 const set=(id,label,big,sub)=>{const h=`<span>${label}</span><big>${esc(big)}</big><span>${esc(sub)}</span>`,el=$("wg-"+id);if(el.innerHTML!==h)el.innerHTML=h};
 function widgets(){
  const t=read("chev_tasks",[]).filter(x=>!x.done),h=read("chev_habits",[]),day=new Date().toLocaleDateString("en-CA");
- set("focus","🎯 Focus",$("focusTime").textContent,"Tap to open");
- set("planner","📚 Homework",t.length?t.length+" to do":"All done",t[0]?.name||"Tap to add one");
- set("habits","🔥 Habits",`${h.filter(x=>x.days.includes(day)).length} of ${h.length}`,"done today");
+ set("focus","Focus",$("focusTime").textContent,"Tap to open");
+ set("planner","Homework",t.length?t.length+" to do":"All done",t[0]?.name||"Tap to add one");
+ set("habits","Habits",`${h.filter(x=>x.days.includes(day)).length} of ${h.length}`,"done today");
  const next=read("chev_counts",[]).filter(x=>x.date>=day).sort((a,b)=>a.date.localeCompare(b.date))[0];
- set("count","⏳ Countdown",next?Math.round((new Date(next.date+"T00:00")-new Date(day+"T00:00"))/864e5)+" days":"None yet",next?.name||"Tap to add one")}
+ set("count","Countdown",next?Math.round((new Date(next.date+"T00:00")-new Date(day+"T00:00"))/864e5)+" days":"None yet",next?.name||"Tap to add one")}
 let last="";
 function recent(){const id=document.querySelector(".win.open.active")?.dataset.app;let l=read("chev_recent",[]);if(id&&l[0]!==id){l=[id,...l.filter(x=>x!==id)].slice(0,6);write("chev_recent",l)}
  const key=who()+l.join();if(key===last)return;last=key;const box=$("recent");box.textContent=l.length?"":"Apps you open show up here.";
@@ -2144,19 +2187,19 @@ setInterval(()=>{if(cur!==who()){cur=who();T=read("chev_tap",{n:0,p:1});tp()}},1
 })();
 </script>
 <style>#lilPip{position:fixed;left:0;bottom:6px;width:52px;height:68px;z-index:89;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 2px 3px #0006)}</style>
-<canvas id="lilPip" width="104" height="136" title="Lil Pip"></canvas>
+<canvas id="lilPip" width="104" height="136" title="Pip Jr"></canvas>
 <script>
-/* ===== UPDATE 4: Lil Pip, care, fish catch, talk ===== */
+/* ===== UPDATE 4: Pip Jr, care, fish catch, talk ===== */
 (()=>{
 const who=()=>normalizeUsername(state.me?.username||"guest");
 const act=a=>document.querySelector(`[data-act="${a}"]`)?.click();
-// Lil Pip follows big Pip and copies his moves
+// Pip Jr follows big Pip and copies his moves
 const lil=$("lilPip"),lc=lil.getContext("2d"),big=$("buddy");let x=0,y=0,hop=0,t=0;
 setInterval(()=>{const off=big.classList.contains("off")||!document.querySelector('[data-pip="lil"]').checked;lil.style.display=off?"none":"";if(off)return;
- const r=big.getBoundingClientRect(),want=r.left>70?r.left-48:r.right-4;x+=(want-x)*.07;y+=(Math.min(0,r.bottom-(innerHeight-6))-y)*.1;t++;
+ const r=big.getBoundingClientRect(),want=r.left>($("side")?.offsetWidth||0)+56?r.left-48:r.right-4;x+=(want-x)*.07;y+=(Math.min(0,r.bottom-(innerHeight-6))-y)*.1;t++;
  const bounce=Math.abs(want-x)>4||hop>0?Math.abs(Math.sin(t*.5))*8:0;if(hop>0)hop--;
  lil.style.transform=`translate(${x}px,${y-bounce}px)`;lc.clearRect(0,0,104,136);lc.drawImage($("buddyCanvas"),0,0,104,136)},33);
-lil.onclick=()=>{hop=30;toast(["Lil Pip: peep!","Lil Pip: again! again!","Lil Pip: hi hi!"][Math.random()*3|0]);playTone(1400,"sine",.12)};
+lil.onclick=()=>{hop=30;toast(["Pip Jr: peep!","Pip Jr: again! again!","Pip Jr: hi hi!"][Math.random()*3|0]);playTone(1400,"sine",.12)};
 // care
 const fresh=()=>({food:70,fun:70,love:70,rest:70,xp:0,log:[],at:Date.now()});
 let cur,C;const load=()=>{cur=who();try{C={...fresh(),...JSON.parse(localStorage.getItem("chev_care_"+cur)||"{}")}}catch{C=fresh()}};
@@ -2183,7 +2226,7 @@ $("fishGo").onclick=()=>{clearInterval(run);items=[];score=0;left=900;run=setInt
  if(left<=0){clearInterval(run);$("fishInfo").textContent=`You caught ${score} fish!`;if(score)gain("food",score*2,`Caught ${score} fish`,score)}},33)};
 draw();
 // talk
-const R=[[/hi|hey|hello/,"Hiii! I was waiting for you!"],[/how are|you ok/,()=>C.food<30?"Kinda hungry...":C.rest<30?"So sleepy...":"I'm great! You?"],[/joke/,"Why don't penguins like talking to strangers? They find it hard to break the ice."],[/fact/,"Penguins are birds that swim way better than they walk."],[/sad|bad day|upset/,"I'm sorry it's rough. I'm here. Maybe tell someone you trust too."],[/love|cute/,"Aww, I love you too!"],[/dance/,()=>{act("dance");return"Watch this!"}],[/spin/,()=>{act("spin");return"Wheee!"}],[/name/,()=>`I'm ${document.querySelector('[data-pip="name"]').value||"Pip"}!`],[/lil/,"Lil Pip copies everything I do."],[/bye|night/,"Bye bye! Come back soon!"]];
+const R=[[/hi|hey|hello/,"Hiii! I was waiting for you!"],[/how are|you ok/,()=>C.food<30?"Kinda hungry...":C.rest<30?"So sleepy...":"I'm great! You?"],[/joke/,"Why don't penguins like talking to strangers? They find it hard to break the ice."],[/fact/,"Penguins are birds that swim way better than they walk."],[/sad|bad day|upset/,"I'm sorry it's rough. I'm here. Maybe tell someone you trust too."],[/love|cute/,"Aww, I love you too!"],[/dance/,()=>{act("dance");return"Watch this!"}],[/spin/,()=>{act("spin");return"Wheee!"}],[/name/,()=>`I'm ${document.querySelector('[data-pip="name"]').value||"Pip"}!`],[/lil/,"Pip Jr copies everything I do."],[/bye|night/,"Bye bye! Come back soon!"]];
 const line=(t,me)=>{const d=document.createElement("div");d.className="card";d.style.cssText=me?"align-self:flex-end;background:#3b4a78":"align-self:flex-start";d.textContent=t;$("talkLog").appendChild(d);$("talkLog").scrollTop=1e6};
 function say(t){line(t,true);const m=R.find(([re])=>re.test(t.toLowerCase())),a=m?(typeof m[1]==="function"?m[1]():m[1]):["Peep?","Tell me more!","Ooh, okay!"][Math.random()*3|0];setTimeout(()=>{line("Pip: "+a);playTone(1000,"sine",.1)},400)}
 ["Hi!","How are you?","Tell a joke","Penguin fact","Dance"].forEach(t=>{const b=document.createElement("button");b.type="button";b.className="btn mini";b.textContent=t;b.onclick=()=>say(t);$("talkQuick").appendChild(b)});
@@ -2203,6 +2246,132 @@ $("talkForm").onsubmit=e=>{e.preventDefault();const t=$("talkIn").value.trim();i
 .pip-nav button{flex:1}
 .pip-dot{width:38px;height:38px;border-radius:50%;border:3px solid #fff;cursor:pointer}
 </style>
+<style>
+.desktop .win{position:fixed!important;top:50px!important;height:calc(100dvh - 50px)!important}
+.win [data-chill="zen"] canvas{max-width:calc((100dvh - 180px)*1.66);margin:auto}.win [data-chill="tank"] canvas{max-width:calc((100dvh - 130px)*1.57);margin:auto}
+html body .wallpaper.wallpaper{background:linear-gradient(160deg,#131a2b,#1d2440 35%,#17323a 70%,#231f38)!important;background-size:100% 300%!important;animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{background-position:0 100%}}
+#snowCanvas{opacity:.15}
+#urlRow{background:#161b2bdd;border-color:#ffffff14}
+#folders{max-width:1180px;padding-bottom:110px}
+#fgrid{grid-template-columns:repeat(auto-fit,minmax(108px,1fr))}
+.folder,.wg{border-radius:24px!important}
+#chillHome{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:4px}
+.cc-card{background:#ffffff0d;border:1px solid #ffffff17;border-radius:24px;padding:12px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.cc-card>b{font-size:13px;color:#c9d3e8}
+.cc-card.wide{grid-column:1/-1}
+.chill-host{display:flex;flex-direction:column;gap:8px;min-width:0;flex:0 0 auto}
+.chill-host canvas{width:100%;border-radius:18px;touch-action:none;display:block;cursor:pointer}
+.snd{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.snd button,.soft{border:0;border-radius:16px;padding:14px 8px;background:#ffffff14;color:#eef0f7;font-weight:700;cursor:pointer}
+.snd button.on{background:#a8d5c8;color:#12201c}
+.orbwrap{display:grid;place-items:center;height:150px;cursor:pointer;border:0;background:none;color:#12201c;width:100%}
+.orb{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:radial-gradient(circle at 35% 30%,#e6fff7,#8fc7bb 60%,#6d8fc2);transform:scale(.65);transition:transform 4s ease-in-out}
+.bub{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.bub button{aspect-ratio:1;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 35% 30%,#fff,#b9d4ee 30%,#6c86b5);touch-action:manipulation}
+.bub button.pop{background:#ffffff12;box-shadow:inset 0 2px 6px #0007;transform:scale(.86)}
+#allApps{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+#allApps .app span:last-child{line-height:1.2;text-align:center}
+#allApps .fi{background:#ffffff14;color:#dbe6ff}
+#quote{border:0;background:none;color:#eef0f7;font-size:17px;line-height:1.5;cursor:pointer;text-align:left;padding:4px 2px}
+</style>
+<script>
+/* ===== UPDATE 5: chill ===== */
+(()=>{
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(tag==="button")e.type="button";if(html!=null)e.innerHTML=html;return e};
+const shown=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden";
+// sounds (made in the browser, no downloads)
+let ac,playing={},sndButtons=[];
+const SND={Rain:["highpass",1200,.12,0],Waves:["lowpass",500,.3,.12],Wind:["bandpass",400,.35,.07],Fireplace:["lowpass",250,.4,3]};
+function toggleSound(n){
+ if(playing[n]){playing[n].forEach(x=>x.stop());delete playing[n]}else{
+  ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+  const buf=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=buf.getChannelData(0);let last=0;
+  for(let i=0;i<d.length;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=n==="Rain"?w*.5:n==="Fireplace"?last*2+(Math.random()<.0004?w:0):last*3.5}
+  const src=ac.createBufferSource();src.buffer=buf;src.loop=true;const f=ac.createBiquadFilter(),g=ac.createGain();const[type,freq,vol,wob]=SND[n];
+  f.type=type;f.frequency.value=n==="Fireplace"?3000:freq;g.gain.value=vol;src.connect(f).connect(g).connect(ac.destination);src.start();playing[n]=[src];
+  if(wob){const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=wob;a.gain.value=n==="Fireplace"?vol*.3:vol*.7;o.connect(a).connect(g.gain);o.start();playing[n].push(o)}}
+ sndButtons.forEach(b=>b.classList.toggle("on",!!playing[b.textContent]))}
+const make={
+ sounds(h){const g=el("div","snd");Object.keys(SND).forEach(n=>{const b=el("button","",n);b.onclick=()=>toggleSound(n);sndButtons.push(b);g.appendChild(b)});h.appendChild(g)},
+ breathe(h){const w=el("button","orbwrap",'<div class="orb">Tap</div>'),o=w.firstChild;let run,i=0;
+  const step=()=>{if(!shown(w))return stop();const[t,z]=[["Breathe in",1.2],["Hold",1.2],["Breathe out",.65],["Rest",.65]][i++%4];o.textContent=t;o.style.transform=`scale(${z})`};
+  const stop=()=>{clearInterval(run);run=0;o.textContent="Tap";o.style.transform="scale(.65)"};
+  w.onclick=()=>{if(run)return stop();i=0;run=setInterval(step,4000);step()};h.appendChild(w)},
+ bubbles(h){const g=el("div","bub");for(let i=0;i<32;i++){const b=el("button","");b.setAttribute("aria-label","bubble");b.onpointerdown=()=>{if(b.classList.contains("pop"))return;b.classList.add("pop");playTone(500+Math.random()*500,"sine",.06);if(!g.querySelector("button:not(.pop)"))setTimeout(()=>g.querySelectorAll("button").forEach(x=>x.classList.remove("pop")),900)};g.appendChild(b)}h.appendChild(g)},
+ zen(h){const cv=el("canvas");cv.width=600;cv.height=360;const c=cv.getContext("2d");let last;
+  const clear=()=>{c.fillStyle="#cdbf9f";c.fillRect(0,0,600,360);for(let i=0;i<1400;i++){c.fillStyle=i%2?"#bfb08f":"#d9ccae";c.fillRect(Math.random()*600,Math.random()*360,2,2)}for(const[x,y,r]of[[130,110,34],[440,240,46],[500,90,20]]){c.fillStyle="#6f7580";c.beginPath();c.ellipse(x,y,r,r*.72,0,0,7);c.fill()}};
+  const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*360/r.height]};
+  cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);last=at(e)};cv.onpointerup=cv.onpointercancel=()=>last=null;
+  cv.onpointermove=e=>{if(!last)return;const q=at(e),a=Math.atan2(q[1]-last[1],q[0]-last[0])+Math.PI/2;for(const k of[-18,-6,6,18])for(const[off,col]of[[0,"#a99975"],[3,"#e6dabd"]]){c.strokeStyle=col;c.lineWidth=3;c.lineCap="round";c.beginPath();c.moveTo(last[0]+Math.cos(a)*(k+off),last[1]+Math.sin(a)*(k+off));c.lineTo(q[0]+Math.cos(a)*(k+off),q[1]+Math.sin(a)*(k+off));c.stroke()}last=q};
+  const b=el("button","soft","Smooth the sand");b.onclick=clear;clear();h.append(cv,b)},
+ tank(h){const cv=el("canvas"),c=cv.getContext("2d"),wide=h.dataset.wide;cv.width=wide?1100:600;cv.height=wide?220:380;const W=cv.width,H=cv.height;
+  const fish=Array.from({length:wide?9:7},(_,i)=>({x:Math.random()*W,y:30+Math.random()*(H-80),v:(i%2?1:-1)*(.4+Math.random()*.6),s:.8+Math.random()*.7,c:["#e8b08a","#a9cfe0","#dfb0b8","#d9d2a6","#c3b4da"][i%5]}));let food=[],t=0;
+  cv.onpointerdown=e=>{const r=cv.getBoundingClientRect();if(food.length<20)food.push({x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height})};
+  setInterval(()=>{if(!shown(cv))return;t++;const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#2f6b86");g.addColorStop(1,"#16304d");c.fillStyle=g;c.fillRect(0,0,W,H);
+   c.fillStyle="#b7a781";c.fillRect(0,H-16,W,16);c.strokeStyle="#5f9e83";c.lineWidth=7;c.lineCap="round";for(let x=40;x<W;x+=110){c.beginPath();c.moveTo(x,H-12);c.quadraticCurveTo(x+Math.sin(t*.03+x)*24,H-55,x+Math.sin(t*.03+x+1)*16,H-90-(x%3)*10);c.stroke()}
+   c.fillStyle="#f3d9a0";food.forEach(f=>{f.y=Math.min(H-18,f.y+.6);c.beginPath();c.arc(f.x,f.y,4,0,7);c.fill()});
+   for(const f of fish){let n=food[0],vy=Math.sin(t*.04+f.s*9)*.25;if(n){f.v+=Math.sign(n.x-f.x)*.05;vy=Math.sign(n.y-f.y)*.7;if(Math.hypot(n.x-f.x,n.y-f.y)<16){food.shift();f.s=Math.min(1.8,f.s+.05)}}
+    f.v=Math.max(-1.3,Math.min(1.3,f.v));f.x+=f.v;f.y+=vy;if(f.x<20)f.v=Math.abs(f.v);if(f.x>W-20)f.v=-Math.abs(f.v);
+    c.save();c.translate(f.x,f.y);c.scale(f.v<0?-f.s:f.s,f.s);c.fillStyle=f.c;c.beginPath();c.ellipse(0,0,19,11,0,0,7);c.fill();c.beginPath();c.moveTo(-15,0);c.lineTo(-30,-10+Math.sin(t*.2+f.s*5)*3);c.lineTo(-30,10+Math.sin(t*.2+f.s*5)*3);c.fill();c.fillStyle="#10202e";c.beginPath();c.arc(9,-3,2.4,0,7);c.fill();c.restore()}
+   c.strokeStyle="#ffffff55";c.lineWidth=1.5;for(let i=0;i<8;i++){c.beginPath();c.arc((i*157)%W+Math.sin(t*.05+i)*6,H-((t*.7+i*83)%H),3+i%3,0,7);c.stroke()}},33);
+  h.appendChild(cv)}};
+document.querySelectorAll("[data-chill]").forEach(h=>make[h.dataset.chill](h));
+// fill the home screen
+const home=el("div");home.id="chillHome";$("homeTab").appendChild(home);
+const card=(title,wide)=>{const d=el("div","cc-card"+(wide?" wide":""),`<b>${title}</b>`);home.appendChild(d);return d};
+const host=(title,kind,wide)=>{const h=el("div","chill-host");if(wide)h.dataset.wide="1";card(title,wide).appendChild(h);make[kind](h)};
+host("Chill sounds","sounds",true);
+const Q=["No rush. One thing at a time.","It's okay to take a break.","Small steps still count.","Drink some water.","You don't have to do it all today.","Slow is fine."];
+let qi=new Date().getDate()%Q.length;const q=el("button","",Q[qi]);q.id="quote";q.onclick=()=>q.textContent=Q[++qi%Q.length];card("Today's note · tap for another",true).appendChild(q);
+})();
+</script>
+<style>
+:root{--side:96px}
+#side{position:fixed;top:50px;left:0;bottom:0;width:var(--side);z-index:94;display:flex;flex-direction:column;gap:3px;padding:6px;overflow-y:auto;background:#141827;border-right:1px solid #ffffff14}
+#side button{flex:1 0 27px;max-height:44px;border:0;border-left:4px solid var(--c);border-radius:9px;background:#ffffff0d;color:#dbe2f4;font:700 12px var(--sans);text-align:left;padding:0 8px;cursor:pointer;white-space:nowrap}
+#side button.on{background:var(--c);color:#12151f}
+body:has(.gate-overlay:not(.hidden)) #side{display:none}
+.desktop{margin-left:var(--side)!important;width:calc(100% - var(--side))!important}
+.desktop .win{left:var(--side)!important;width:calc(100vw - var(--side))!important}
+#folders{padding:10px 12px 84px}
+#folders [hidden]{display:none}
+#homeTab,#tabPane{display:flex;flex-direction:column;gap:10px}
+#tabName{text-align:left}
+#tabApps{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+#tabApps .app{background:#ffffff0d;border-radius:18px;padding:10px 2px;text-align:center}
+#recent{flex-wrap:nowrap;overflow-x:auto;min-height:0}#recent button{white-space:nowrap}
+#chillHome{grid-template-columns:1fr;margin:0;gap:8px}
+#chillHome .snd{grid-template-columns:repeat(4,1fr)}#chillHome .snd button{padding:10px 2px}
+#chillHome .cc-card{padding:8px 10px;gap:6px;border-radius:18px}
+#quote{font-size:14px;padding:0}
+@media(max-width:600px){:root{--side:76px}#chillHome .snd{grid-template-columns:1fr 1fr}#widgets{grid-template-columns:1fr 1fr}#side button{font-size:11px;padding:0 5px}}
+@media(max-height:520px){#folders{padding-top:6px}#folders h1,#greet{display:none}#tabName{display:none}#widgets{grid-template-columns:repeat(4,1fr);gap:6px}.wg{min-height:58px;padding:7px 8px;font-size:11px;border-radius:16px!important}.wg big{font-size:15px}#recent button{padding:6px 10px}#chillHome .cc-card>b{display:none}#tabApps .fi{width:40px;height:40px}#tabApps .app{padding:6px 2px;font-size:11px}#side{padding:3px 5px;gap:2px}#side button{flex-basis:26px}}
+</style>
+<script>
+/* ===== loading screen ===== */
+(()=>{
+const boot=$("boot");if(!boot)return;
+for(let i=0;i<40;i++){const d=document.createElement("i");d.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*2}s`;boot.appendChild(d)}
+const tips=["Waking Pip up","Pip Jr is stretching","Filling the aquarium","Fluffing the bubble wrap","Almost there"];let ti=0;
+const tipRun=setInterval(()=>$("bootTip").textContent=tips[++ti%tips.length],700);
+const g=$("bootPip").getContext("2d"),pipRun=setInterval(()=>{g.clearRect(0,0,320,416);g.drawImage($("buddyCanvas"),0,0,320,416)},40);
+let gone=false;const done=()=>{if(gone)return;gone=true;boot.classList.add("done");clearInterval(tipRun);setTimeout(()=>{clearInterval(pipRun);boot.remove()},700)};
+boot.onclick=done;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const server=async()=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),2500);try{const r=await fetch(SB_URL+"/auth/v1/health",{headers:{apikey:SB_KEY},signal:a.signal});return r.status<500}catch{return false}finally{clearTimeout(t)}};
+const checks=[
+ ["Apps",()=>APPS.length>0,()=>APPS.length+" ready","problem"],
+ ["Saved login",()=>true,()=>state.me?"hi "+state.me.username:"not signed in"],
+ ["Storage",()=>{try{localStorage.setItem("chev_t","1");localStorage.removeItem("chev_t");return true}catch{return false}},()=>"ok","off"],
+ ["Server",server,()=>"online","can't reach"],
+ ["Pip and Pip Jr",()=>!!$("buddyCanvas"),()=>"awake","napping"]];
+const rows=checks.map(([n])=>{const d=document.createElement("div");d.innerHTML=`<span>${n}</span><b>...</b>`;$("bootList").appendChild(d);return d});
+(async()=>{for(let i=0;i<checks.length&&!gone;i++){const[,test,yes,no]=checks[i],row=rows[i];row.className="run";await wait(260);let ok=false;try{ok=await test()}catch{}
+ row.className=ok?"ok":"no";row.lastChild.textContent=ok?yes():no;$("bootFill").style.width=(i+1)/checks.length*100+"%"}
+ await wait(550);done()})();
+})();
+</script>
 </body>
 </html>
   ]]></script>
