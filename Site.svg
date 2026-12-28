@@ -541,7 +541,9 @@
       <div class="setting-row"><strong>Body color</strong><input data-pip="body" type="color" style="width:60px;padding:2px" /></div>
       <div class="setting-row"><strong>Belly color</strong><input data-pip="belly" type="color" style="width:60px;padding:2px" /></div>
       <div class="setting-row"><strong>Beak and feet</strong><input data-pip="beak" type="color" style="width:60px;padding:2px" /></div>
-      <div class="setting-row"><strong>Hat</strong><select data-pip="hat" style="width:160px"><option value="party">Party</option><option value="beanie">Beanie</option><option value="none">None</option></select></div>
+      <div class="setting-row"><strong>Hat</strong><select data-pip="hat" style="width:160px"><option value="party">Party</option><option value="crown">Crown</option><option value="cap">Cap</option><option value="tophat">Top hat</option><option value="beanie">Beanie</option><option value="none">None</option></select></div>
+      <div class="setting-row"><strong>Extra</strong><select data-pip="extra" style="width:160px"><option value="none">None</option><option value="glasses">Glasses</option><option value="shades">Shades</option><option value="bowtie">Bow tie</option><option value="phones">Headphones</option></select></div>
+      <div class="setting-row"><strong>Lil Pip</strong><input data-pip="lil" type="checkbox" style="width:auto" /></div>
       <div class="setting-row"><strong>Hat color</strong><input data-pip="hatColor" type="color" style="width:60px;padding:2px" /></div>
       <div class="setting-row"><strong>Scarf</strong><input data-pip="scarf" type="checkbox" style="width:auto" /></div>
       <div class="setting-row"><strong>Size</strong><input data-pip="size" type="range" min="0.6" max="1.5" step="0.1" style="width:160px" /></div>
@@ -578,6 +580,19 @@
   <section class="win" id="win-typing" data-app="typing" style="left:160px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Typing Test</span></div><div class="win-body" style="padding:12px;gap:10px;overflow-y:auto"><div class="card" id="tyText" style="font-size:18px"></div><input id="tyIn" placeholder="Start typing..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/><div id="tyOut" class="muted">Speed shows here.</div><button class="btn mini" id="tyNew" type="button">New sentence</button></div></section>
   <section class="win" id="win-palette" data-app="palette" style="left:160px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Colors</span></div><div class="win-body" style="padding:12px;gap:10px;overflow-y:auto"><button class="btn pri" id="palNew" type="button">New colors</button><div class="muted">Tap a color to copy its code.</div><div id="palList" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;min-height:150px"></div></div></section>
   <section class="win" id="win-ideas" data-app="ideas" style="left:160px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Idea Box</span></div><div class="win-body" style="padding:12px;gap:10px;overflow-y:auto"><div class="muted">Tell the owner what to add. Don't include personal info.</div><textarea id="ideaText" rows="4" maxlength="300" placeholder="I wish this site had..."></textarea><button class="btn pri" id="ideaSend" type="button">Send idea</button><div id="ideaOwner" class="col"><input id="ideaPass" type="password" placeholder="Owner password"/><button class="btn mini" id="ideaRead" type="button">Read ideas</button><div id="ideaList" class="col"></div></div></div></section>
+  <section class="win" id="win-piano" data-app="piano" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Piano</span></div><div class="win-body" style="padding:12px;gap:12px;overflow-y:auto"><div class="muted">Tap the keys, or press A S D F G H J K.</div><div id="keys" class="padgrid" style="grid-template-columns:repeat(8,1fr);flex:1;min-height:140px"></div></div></section>
+  <section class="win" id="win-whack" data-app="whack" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Whack</span></div><div class="win-body" style="padding:12px;gap:12px;overflow-y:auto"><strong id="whInfo" style="text-align:center">Press Start</strong><div id="whGrid" class="padgrid" style="grid-template-columns:repeat(3,minmax(0,90px));justify-content:center"></div><button class="btn pri" id="whGo" type="button">Start</button></div></section>
+  <section class="win" id="win-simon" data-app="simon" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Simon</span></div><div class="win-body" style="padding:12px;gap:12px;overflow-y:auto"><strong id="siInfo" style="text-align:center">Copy the pattern</strong><div id="siGrid" class="padgrid" style="grid-template-columns:repeat(2,minmax(0,120px));justify-content:center"></div><button class="btn pri" id="siGo" type="button">Start</button></div></section>
+  <section class="win" id="win-rps" data-app="rps" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Rock Paper</span></div><div class="win-body" style="padding:12px;gap:12px;overflow-y:auto"><strong id="rpsOut" style="text-align:center" >Pick one</strong><div class="padgrid" style="grid-template-columns:repeat(3,1fr)"><button class="bigpad" data-rps="0" type="button">✊</button><button class="bigpad" data-rps="1" type="button">✋</button><button class="bigpad" data-rps="2" type="button">✌️</button></div><div class="muted" id="rpsScore" style="text-align:center"></div></div></section>
+  <section class="win" id="win-math" data-app="math" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Math Quiz</span></div><div class="win-body" style="padding:12px;gap:12px;overflow-y:auto"><div id="mqQ" style="font-size:42px;font-weight:800;text-align:center"></div><div id="mqA" class="padgrid" style="grid-template-columns:repeat(2,1fr)"></div><div class="muted" id="mqS" style="text-align:center">Streak 0</div></div></section>
+  <section class="win" id="win-stopwatch" data-app="stopwatch" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Stopwatch</span></div><div class="win-body" style="padding:12px;gap:12px;overflow-y:auto"><div id="swT" style="font-size:54px;font-weight:800;text-align:center">0.0</div><div class="row" style="justify-content:center"><button class="btn pri" id="swGo" type="button">Start</button><button class="btn" id="swLap" type="button">Lap</button><button class="btn" id="swReset" type="button">Reset</button></div><div id="swLaps" class="col"></div></div></section>
+  <section class="win" id="win-wheel" data-app="wheel" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Picker</span></div><div class="win-body" style="padding:12px;gap:12px;overflow-y:auto"><textarea id="whlIn" rows="4" placeholder="One choice per line">Pizza
+Tacos
+Burgers</textarea><button class="btn pri" id="whlGo" type="button">Pick for me</button><div id="whlOut" style="font-size:34px;font-weight:800;text-align:center">?</div></div></section>
+  <section class="win" id="win-tapper" data-app="tapper" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Tapper</span></div><div class="win-body" style="padding:12px;gap:12px;overflow-y:auto"><div id="tpN" style="font-size:40px;font-weight:800;text-align:center">0</div><button id="tpGo" type="button" style="font-size:90px;background:none;border:0;cursor:pointer">🍪</button><button class="btn" id="tpUp" type="button"></button></div></section>
+  <section class="win" id="win-care" data-app="care" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Pip Care</span></div><div class="win-body" style="padding:12px;gap:10px;overflow-y:auto"><strong id="careLv" style="text-align:center;font-size:20px"></strong><div id="careBars" class="col"></div><div class="padgrid" style="grid-template-columns:repeat(4,1fr)"><button class="bigpad" data-care="feed" type="button">🐟</button><button class="bigpad" data-care="play" type="button">⚽</button><button class="bigpad" data-care="hug" type="button">🤗</button><button class="bigpad" data-care="nap" type="button">💤</button></div><div class="muted" style="text-align:center">Feed, play, hug, nap</div><strong>Pip's diary</strong><div id="careLog" class="col"></div></div></section>
+  <section class="win" id="win-fish" data-app="fish" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Fish Catch</span></div><div class="win-body" style="padding:12px;gap:10px;overflow-y:auto"><div class="row" style="justify-content:center"><span class="badge" id="fishInfo">Drag Pip to catch fish</span><button class="btn mini pri" id="fishGo" type="button">Start</button></div><canvas id="fishCv" width="400" height="300" style="width:100%;max-width:440px;margin:auto;border-radius:16px;background:#12365a;touch-action:none;flex:0 0 auto"></canvas></div></section>
+  <section class="win" id="win-ptalk" data-app="ptalk" style="left:150px;top:40px;width:560px;height:440px"><div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Talk to Pip</span></div><div class="win-body" style="padding:12px;gap:10px;overflow-y:auto"><div id="talkLog" class="col" style="flex:1;min-height:80px;overflow-y:auto"></div><div class="row" id="talkQuick"></div><form id="talkForm" class="row"><input id="talkIn" placeholder="Say something to Pip" maxlength="80" autocomplete="off" style="flex:1"/><button class="btn pri mini" type="submit">Say</button></form></div></section>
   <!-- Full Settings -->
   <section class="win" id="win-settings" data-app="settings" style="left:195px;top:66px;width:720px;height:490px">
     <div class="win-bar"><div class="win-dots"><button class="win-dot close" type="button">×</button><button class="win-dot min" type="button">−</button><button class="win-dot max" type="button">□</button></div><span class="win-title">Settings</span><span class="win-tag" id="settingsSavedBadge">guest</span></div>
@@ -668,14 +683,14 @@ const SB_KEY = "sb_publishable_jskwZLfoYBWzJx_SIcqCzw_mNim4y8f";
 const OWNER_KEY = "chev-2026";
 const SESSION_KEY = "chev_clean_me";
 const ACCOUNT_STATE_TABLE = "account_state";
-const AI_API_KEY = "";
+const AI_API_KEY = "AQ.Ab8RN6JZtLpSAOFn6fV-0jc47JH185JjS1G8ZWZE0o4TDYjiNA";
 const AI_MODEL = "gemini-3.5-flash-lite";
 const AI_DAILY_LIMIT = 100;
 const AI_WINDOW_MS = 24 * 60 * 60 * 1000;
 const AI_QUOTA_LOCAL_KEY = "chev_ai_quota_v1";
 
 const APPS = [
-  { id: "home", title: "Home" }, { id: "weather", title: "Weather" }, { id: "clock", title: "World Clock" }, { id: "habits", title: "Habits" }, { id: "grades", title: "Grades" }, { id: "count", title: "Countdowns" }, { id: "g2048", title: "2048" }, { id: "typing", title: "Typing Test" }, { id: "palette", title: "Colors" }, { id: "ideas", title: "Idea Box" }, { id: "planner", title: "Planner" }, { id: "focus", title: "Focus" }, { id: "draw", title: "Draw" }, { id: "cards", title: "Flashcards" }, { id: "pass", title: "Passwords" }, { id: "memory", title: "Memory" }, { id: "react", title: "Reaction" }, { id: "ttt", title: "Tic Tac Toe" }, { id: "pip", title: "Pip Studio" }, { id: "snow", title: "Ball Battle" }, { id: "store", title: "Store" }, { id: "files", title: "Files" },
+  { id: "home", title: "Home" }, { id: "care", title: "Pip Care" }, { id: "fish", title: "Fish Catch" }, { id: "ptalk", title: "Talk to Pip" }, { id: "piano", title: "Piano" }, { id: "whack", title: "Whack" }, { id: "simon", title: "Simon" }, { id: "rps", title: "Rock Paper" }, { id: "math", title: "Math Quiz" }, { id: "stopwatch", title: "Stopwatch" }, { id: "wheel", title: "Picker" }, { id: "tapper", title: "Tapper" }, { id: "weather", title: "Weather" }, { id: "clock", title: "World Clock" }, { id: "habits", title: "Habits" }, { id: "grades", title: "Grades" }, { id: "count", title: "Countdowns" }, { id: "g2048", title: "2048" }, { id: "typing", title: "Typing Test" }, { id: "palette", title: "Colors" }, { id: "ideas", title: "Idea Box" }, { id: "planner", title: "Planner" }, { id: "focus", title: "Focus" }, { id: "draw", title: "Draw" }, { id: "cards", title: "Flashcards" }, { id: "pass", title: "Passwords" }, { id: "memory", title: "Memory" }, { id: "react", title: "Reaction" }, { id: "ttt", title: "Tic Tac Toe" }, { id: "pip", title: "Pip Studio" }, { id: "snow", title: "Ball Battle" }, { id: "store", title: "Store" }, { id: "files", title: "Files" },
   { id: "console", title: "Console" }, { id: "ai", title: "chev AI" }, { id: "chat", title: "Chat" },
   { id: "browser", title: "Browser" }, { id: "games", title: "Games" }, { id: "work", title: "Work" },
   { id: "shop", title: "Shop" }, { id: "vault", title: "Vault" }, { id: "spin", title: "Spin" },
@@ -693,6 +708,17 @@ const STORE_CATALOG = [
 ];
 
 const ICON_PATHS = {
+  care: '<text x="12" y="18" text-anchor="middle" font-size="17">💙</text>',
+  fish: '<text x="12" y="18" text-anchor="middle" font-size="17">🐟</text>',
+  ptalk: '<text x="12" y="18" text-anchor="middle" font-size="17">💬</text>',
+  piano: '<text x="12" y="18" text-anchor="middle" font-size="17">🎹</text>',
+  whack: '<text x="12" y="18" text-anchor="middle" font-size="17">🔨</text>',
+  simon: '<text x="12" y="18" text-anchor="middle" font-size="17">🟢</text>',
+  rps: '<text x="12" y="18" text-anchor="middle" font-size="17">✊</text>',
+  math: '<text x="12" y="18" text-anchor="middle" font-size="17">➗</text>',
+  stopwatch: '<text x="12" y="18" text-anchor="middle" font-size="17">⏱️</text>',
+  wheel: '<text x="12" y="18" text-anchor="middle" font-size="17">🎡</text>',
+  tapper: '<text x="12" y="18" text-anchor="middle" font-size="17">🍪</text>',
   weather: '<circle cx="8" cy="8" r="3.5"/><path d="M8 20h9a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.500 1.500A3.300 3.300 0 0 0 8 20z"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',
   habits: '<path d="M12 21c4 0 6.500-2.500 6.500-6 0-5-6.500-12-6.500-12S5.500 10 5.500 15c0 3.500 2.500 6 6.500 6z"/>',
@@ -1418,7 +1444,7 @@ if(state.me?.username){$("captchaGate").classList.add("hidden");syncMusic();pull
 (function(){
   const el=$("buddy"),cv=$("buddyCanvas"),c=cv.getContext("2d"),bubble=$("buddySay");
   cv.width=300;cv.height=390;
-  const DEF={name:"Pip",body:"#1f2a44",belly:"#f8fafc",beak:"#f59e0b",hat:"none",hatColor:"#3b82f6",scarf:false,size:1,bounce:0.7,speed:1.5};
+  const DEF={name:"Pip",body:"#1f2a44",belly:"#f8fafc",beak:"#f59e0b",hat:"none",hatColor:"#3b82f6",scarf:false,extra:"none",lil:true,size:1,bounce:0.7,speed:1.5};
   let guest={};try{guest=JSON.parse(localStorage.getItem("chev_buddy_cfg")||"{}");}catch{}
   const cfg=()=>({...DEF,...((state.me?state.settings.buddy:guest)||{})});
   function save(patch){const next={...cfg(),...patch};if(state.me){state.settings.buddy=next;scheduleAccountPush(400);}else{guest=next;try{localStorage.setItem("chev_buddy_cfg",JSON.stringify(next));}catch{}}}
@@ -1468,6 +1494,14 @@ if(state.me?.username){$("captchaGate").classList.add("hidden");syncMusic();pull
     const H=k.hatColor;
     if(k.hat==="party"){for(let i=0;i<9;i++)add(0,81+i*3.5,0,12-i*1.25,i%3===1?"#facc15":H);add(0,112,0,4,"#ffffff");}
     else if(k.hat==="beanie"){add(0,75,-1,19,H);ring(75,19,4,"#ffffff");add(0,95,0,6,"#ffffff");}
+    const E=k.extra,ringAt=(cx,py,pz,r,col)=>{for(let i=0;i<12;i++){const a=i/12*Math.PI*2;add(cx+Math.cos(a)*r,py+Math.sin(a)*r,pz,1.4,col);}};
+    if(E==="glasses"){ringAt(-8,65,27,6,"#111111");ringAt(8,65,27,6,"#111111");add(0,66,28,1.4,"#111111");}
+    if(E==="shades"){for(const s of[-1,1]){add(s*9,65,27,5.5,"#0b0b0f");add(s*5,65,27,4.5,"#0b0b0f");}add(0,67,28,2,"#0b0b0f");}
+    if(E==="bowtie"){for(const s of[-1,1]){add(s*4,45,27,3,H);add(s*9,45,26,4.5,H);}add(0,45,29,2.5,"#ffffff");}
+    if(E==="phones"){for(let i=0;i<=10;i++){const a=i/10*Math.PI;add(Math.cos(a)*24,62+Math.sin(a)*24,0,3,"#222831");}add(-24,62,0,8,H);add(24,62,0,8,H);}
+    if(k.hat==="crown"){ring(80,13,4,"#facc15");for(let i=0;i<5;i++){const a=i/5*Math.PI*2;add(Math.cos(a)*13,87,Math.sin(a)*13,3.5,"#facc15");add(Math.cos(a)*13,92,Math.sin(a)*13,2,H);}}
+    if(k.hat==="cap"){add(0,76,-1,18,H);for(let i=-2;i<=2;i++)add(i*5,76,19,5,H);add(0,94,-1,3,"#ffffff");}
+    if(k.hat==="tophat"){ring(80,17,4,"#15151a");for(let i=0;i<5;i++)add(0,83+i*6,0,11,"#15151a");ring(84,10,3,H);}
     return P;
   }
   function draw(k){
@@ -1819,13 +1853,14 @@ console.log([...box.querySelectorAll("button")].length);
 (()=>{
 const q=id=>document.getElementById(id),desk=q("desktop"),toys=q("toys");
 const bar=document.createElement("div");bar.id="urlRow";bar.innerHTML='<button type="button" id="homeBtn">⌂ Home</button><span id="clock"></span><button type="button" id="extraBtn" title="Extras">✦</button><button type="button" id="music"></button>';document.body.appendChild(bar);
-const wrap=document.createElement("div");wrap.id="folders";wrap.innerHTML='<h1 id="greet"></h1><div id="fgrid"></div>';desk.appendChild(wrap);
+const wrap=document.createElement("div");wrap.id="folders";wrap.innerHTML='<h1 id="greet"></h1><div id="widgets"></div><h2>Folders</h2><div id="fgrid"></div><h2>Recently opened</h2><div id="recent"></div>';desk.appendChild(wrap);
 const sheet=document.createElement("div");sheet.id="sheet";sheet.innerHTML='<div id="sheetBox"><div id="sheetHead"><span id="sheetName"></span><button type="button" class="btn mini" id="sheetX">Close</button></div><div id="sheetApps"></div></div>';document.body.appendChild(sheet);
 const FOLDERS=[
- ["Games","#ff7a90",["games","g2048","memory","react","ttt","typing","snow","spin","dice"],["Party Snake"]],
- ["School","#6ea8ff",["planner","focus","cards","grades","habits","count","notes","calc","converter"],[]],
- ["Tools","#5fd9a8",["browser","files","console","tools","pass","timer","weather","clock"],[]],
- ["Create","#ffb85c",["draw","palette","pip","sound","mood"],["Fireworks","2027 Fortune","Resolutions"]],
+ ["Pip","#7fe3ff",["pip","care","fish","ptalk"],[]],
+ ["Games","#ff7a90",["games","whack","simon","rps","tapper","g2048","memory","react","ttt","typing","snow","spin","dice"],["Party Snake"]],
+ ["School","#6ea8ff",["math","planner","focus","cards","grades","habits","count","notes","calc","converter"],[]],
+ ["Tools","#5fd9a8",["browser","files","console","tools","pass","timer","stopwatch","wheel","weather","clock"],[]],
+ ["Create","#ffb85c",["piano","draw","palette","sound","mood"],["Fireworks","2027 Fortune","Resolutions"]],
  ["Social","#c792ff",["chat","ai","profile","ideas"],[]],
  ["My Stuff","#ffe066",["shop","vault","work","store"],[]],
  ["System","#aab3c5",["settings","home","welcome","owner"],[]]];
@@ -1982,6 +2017,126 @@ $("palNew").onclick=palette;palette();
 $("ideaSend").onclick=async()=>{const text=$("ideaText").value.trim();if(!state.me)return openAuth("login");if(!text)return;const r=await api("ideas",{method:"POST",prefer:"return=minimal",body:{username:state.me.username,text}});if(r.ok){$("ideaText").value="";toast("Idea sent!")}else toast("Idea Box needs the SQL setup")};
 $("ideaRead").onclick=async()=>{const r=await api("rpc/owner_ideas",{method:"POST",body:{p_pass:$("ideaPass").value}});$("ideaList").innerHTML=r.ok?(r.data.map(x=>`<div class="card"><b>${esc(x.username)}</b><span>${esc(x.text)}</span></div>`).join("")||'<div class="muted">No ideas yet.</div>'):`<div class="muted">${esc(r.data?.message||"Couldn't load ideas")}</div>`};
 const refresh=()=>{habits();counts();$("ideaOwner").style.display=isOwner()?"":"none"};refresh();let last=who()+isOwner();setInterval(()=>{if(last!==who()+isOwner()){last=who()+isOwner();refresh()}},1000);
+})();
+</script>
+<style id="filled">
+ #folders h1{text-align:left;font-size:24px}
+ #folders h2{font-size:13px;color:#9298ab;margin:16px 0 8px}
+ #widgets{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+ .wg{border:0;border-radius:20px;padding:12px 14px;color:#10121a;text-align:left;cursor:pointer;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;font-weight:700}
+ .wg big{font-size:24px;font-weight:800}
+ .folder{background:var(--c)!important;border:0!important;color:#10121a!important}
+ .folder small{color:#10121a;opacity:.7}
+ .peek{background:rgba(255,255,255,.45)!important}.peek i{background:#171a26;color:#fff}
+ #recent{display:flex;flex-wrap:wrap;gap:8px;min-height:36px;color:#9298ab;font-size:13px}
+ #recent button{border:0;border-radius:999px;padding:8px 14px;background:#2b3146;color:#fff;cursor:pointer;font-weight:600}
+ .folder,.wg,.app,#recent button,.bigpad,.padgrid button,button.btn{transition:transform .12s,filter .12s}
+ .folder:hover,.wg:hover,.app:hover{transform:translateY(-3px);filter:brightness(1.08)}
+ .folder:active,.wg:active,.app:active,#recent button:active,.bigpad:active,.padgrid button:active,button.btn:active{transform:scale(.93)}
+ .padgrid{display:grid;gap:8px}
+ .padgrid button,.bigpad{border:0;border-radius:14px;min-height:62px;font-size:28px;cursor:pointer;background:#2b3146;color:#fff;touch-action:manipulation}
+ @media(max-height:520px){#folders h1{display:block;font-size:17px}.wg{min-height:64px;padding:8px 12px}.wg big{font-size:18px}}
+</style>
+<script>
+/* ===== UPDATE 3: widgets, recents, more apps ===== */
+(()=>{
+const who=()=>normalizeUsername(state.me?.username||"guest");
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k+"_"+who()))??d}catch{return d}};
+const write=(k,v)=>{try{localStorage.setItem(k+"_"+who(),JSON.stringify(v))}catch{}};
+// widgets
+const W=[["#ffd166","focus"],["#8ecbff","planner"],["#8ff0c0","habits"],["#ffa3b5","count"]];
+W.forEach(([c,id])=>{const b=document.createElement("button");b.type="button";b.className="wg";b.id="wg-"+id;b.style.background=c;b.onclick=()=>focusApp(id);$("widgets").appendChild(b)});
+const set=(id,label,big,sub)=>{const h=`<span>${label}</span><big>${esc(big)}</big><span>${esc(sub)}</span>`,el=$("wg-"+id);if(el.innerHTML!==h)el.innerHTML=h};
+function widgets(){
+ const t=read("chev_tasks",[]).filter(x=>!x.done),h=read("chev_habits",[]),day=new Date().toLocaleDateString("en-CA");
+ set("focus","🎯 Focus",$("focusTime").textContent,"Tap to open");
+ set("planner","📚 Homework",t.length?t.length+" to do":"All done",t[0]?.name||"Tap to add one");
+ set("habits","🔥 Habits",`${h.filter(x=>x.days.includes(day)).length} of ${h.length}`,"done today");
+ const next=read("chev_counts",[]).filter(x=>x.date>=day).sort((a,b)=>a.date.localeCompare(b.date))[0];
+ set("count","⏳ Countdown",next?Math.round((new Date(next.date+"T00:00")-new Date(day+"T00:00"))/864e5)+" days":"None yet",next?.name||"Tap to add one")}
+let last="";
+function recent(){const id=document.querySelector(".win.open.active")?.dataset.app;let l=read("chev_recent",[]);if(id&&l[0]!==id){l=[id,...l.filter(x=>x!==id)].slice(0,6);write("chev_recent",l)}
+ const key=who()+l.join();if(key===last)return;last=key;const box=$("recent");box.textContent=l.length?"":"Apps you open show up here.";
+ l.map(i=>APPS.find(a=>a.id===i)).filter(a=>a&&(!a.ownerOnly||isOwner())).forEach(a=>{const b=document.createElement("button");b.type="button";b.textContent=a.title;b.onclick=()=>focusApp(a.id);box.appendChild(b)})}
+setInterval(()=>{widgets();recent()},700);widgets();recent();
+const tone=(f,d=.2)=>playTone(f,"triangle",d);
+const pad=(box,label,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onpointerdown=()=>fn(b);$(box).appendChild(b);return b};
+// piano
+const notes=[262,294,330,349,392,440,494,523],keys=notes.map((f,i)=>{const b=pad("keys","CDEFGABC"[i],()=>tone(f,.5));b.style.cssText="background:#fff;color:#111;font-size:16px";return b});
+addEventListener("keydown",e=>{const i="asdfghjk".indexOf(e.key.toLowerCase());if(i>=0&&state.activeApp==="piano"&&!e.repeat&&!/INPUT|TEXTAREA/.test(e.target.tagName))tone(notes[i],.5)});
+// whack
+let hit=0,left=0,mole=-1,run;
+const holes=Array.from({length:9},(_,i)=>pad("whGrid","",b=>{if(left&&i===mole){hit++;mole=-1;b.textContent="💥";tone(700,.1)}}));
+$("whGo").onclick=()=>{clearInterval(run);hit=0;left=30;run=setInterval(()=>{holes.forEach(b=>b.textContent="");if(--left<=0){clearInterval(run);left=0;$("whInfo").textContent=`Time! You got ${hit}`;return}mole=Math.random()*9|0;holes[mole].textContent="🐹";$("whInfo").textContent=`Score ${hit}, ${left} left`},800)};
+// simon
+let seq=[],pos=0,busy=true;const cols=["#16a34a","#dc2626","#eab308","#2563eb"];
+const flash=i=>{lights[i].style.filter="brightness(2)";tone([330,392,494,587][i],.3);setTimeout(()=>lights[i].style.filter="",300)};
+const lights=cols.map((c,i)=>{const b=pad("siGrid","",()=>{if(busy)return;flash(i);if(seq[pos]!==i){busy=true;$("siInfo").textContent=`Missed! You reached ${seq.length-1}`;return}if(++pos===seq.length){busy=true;setTimeout(grow,700)}});b.style.cssText=`background:${c};height:90px`;return b});
+function grow(){seq.push(Math.random()*4|0);pos=0;busy=true;$("siInfo").textContent="Round "+seq.length;seq.forEach((v,n)=>setTimeout(()=>{flash(v);if(n===seq.length-1)setTimeout(()=>busy=false,350)},n*550+200))}
+let going=0;$("siGo").onclick=()=>{if(Date.now()<going)return;going=Date.now()+1500;seq=[];grow()};
+// rock paper scissors
+let w=0,l=0;document.querySelectorAll("[data-rps]").forEach(b=>b.onclick=()=>{const me=+b.dataset.rps,cpu=Math.random()*3|0,r=(me-cpu+3)%3;if(r===1)w++;if(r===2)l++;$("rpsOut").textContent=`Computer: ${["✊","✋","✌️"][cpu]} ${r===0?"Tie":r===1?"You win!":"You lose"}`;$("rpsScore").textContent=`Wins ${w}, losses ${l}`});
+// math quiz
+let streak=0;function ask(){const a=2+Math.random()*11|0,b=2+Math.random()*11|0,ans=a*b,set=new Set([ans]);while(set.size<4)set.add(Math.max(1,ans+((Math.random()*21|0)-10)));$("mqQ").textContent=`${a} × ${b}`;$("mqA").innerHTML="";[...set].sort(()=>Math.random()-.5).forEach(v=>pad("mqA",v,()=>{}).onclick=()=>{if(v===ans){streak++;tone(880,.1)}else{streak=0;toast(`It was ${ans}`)}$("mqS").textContent="Streak "+streak;ask()})}ask();
+// stopwatch
+let start=0,acc=0,laps=0;const now=()=>acc+(start?Date.now()-start:0),fmt=ms=>(ms/1000).toFixed(1);
+setInterval(()=>$("swT").textContent=fmt(now()),100);
+$("swGo").onclick=()=>{if(start){acc=now();start=0}else start=Date.now();$("swGo").textContent=start?"Stop":"Start"};
+$("swLap").onclick=()=>{if(start)$("swLaps").insertAdjacentHTML("afterbegin",`<div class="card">Lap ${++laps}: ${fmt(now())}</div>`)};
+$("swReset").onclick=()=>{start=acc=laps=0;$("swLaps").innerHTML="";$("swGo").textContent="Start"};
+// picker
+let spin;$("whlGo").onclick=()=>{const list=$("whlIn").value.split("\n").map(x=>x.trim()).filter(Boolean);if(!list.length)return;clearInterval(spin);let n=0;spin=setInterval(()=>{$("whlOut").textContent=list[Math.random()*list.length|0];tone(500,.05);if(++n>15){clearInterval(spin);tone(900,.3)}},100)};
+// tapper
+let cur=who(),T=read("chev_tap",{n:0,p:1});const cost=()=>25*T.p*T.p,tp=()=>{$("tpN").textContent=T.n+" cookies";$("tpUp").textContent=`Upgrade to ${T.p+1} per tap (${cost()})`};
+$("tpGo").onclick=()=>{T.n+=T.p;write("chev_tap",T);tp()};$("tpUp").onclick=()=>{if(T.n<cost())return toast("Not enough cookies");T.n-=cost();T.p++;write("chev_tap",T);tp()};
+setInterval(()=>{if(cur!==who()){cur=who();T=read("chev_tap",{n:0,p:1});tp()}},1000);tp();
+})();
+</script>
+<style>#lilPip{position:fixed;left:0;bottom:6px;width:52px;height:68px;z-index:89;pointer-events:auto;cursor:pointer;filter:hue-rotate(60deg) saturate(1.3)}</style>
+<canvas id="lilPip" width="104" height="136" title="Lil Pip"></canvas>
+<script>
+/* ===== UPDATE 4: Lil Pip, care, fish catch, talk ===== */
+(()=>{
+const who=()=>normalizeUsername(state.me?.username||"guest");
+const act=a=>document.querySelector(`[data-act="${a}"]`)?.click();
+// Lil Pip follows big Pip and copies his moves
+const lil=$("lilPip"),lc=lil.getContext("2d"),big=$("buddy");let x=0,y=0,hop=0,t=0;
+setInterval(()=>{const off=big.classList.contains("off")||!document.querySelector('[data-pip="lil"]').checked;lil.style.display=off?"none":"";if(off)return;
+ const r=big.getBoundingClientRect(),want=r.left>70?r.left-48:r.right-4;x+=(want-x)*.07;y+=(Math.min(0,r.bottom-(innerHeight-6))-y)*.1;t++;
+ const bounce=Math.abs(want-x)>4||hop>0?Math.abs(Math.sin(t*.5))*8:0;if(hop>0)hop--;
+ lil.style.transform=`translate(${x}px,${y-bounce}px)`;lc.clearRect(0,0,104,136);lc.drawImage($("buddyCanvas"),0,0,104,136)},33);
+lil.onclick=()=>{hop=30;toast(["Lil Pip: peep!","Lil Pip: again! again!","Lil Pip: hi hi!"][Math.random()*3|0]);playTone(1400,"sine",.12)};
+// care
+const fresh=()=>({food:70,fun:70,love:70,rest:70,xp:0,log:[],at:Date.now()});
+let cur,C;const load=()=>{cur=who();try{C={...fresh(),...JSON.parse(localStorage.getItem("chev_care_"+cur)||"{}")}}catch{C=fresh()}};
+const save=()=>{try{localStorage.setItem("chev_care_"+cur,JSON.stringify(C))}catch{}};
+const BARS=[["food","🐟 Food"],["fun","⚽ Fun"],["love","💙 Love"],["rest","💤 Energy"]];
+function paint(){const lv=1+(C.xp/50|0),low=BARS.filter(([k])=>C[k]<30);
+ $("careLv").textContent=`Level ${lv} · ${low.length?"Pip needs you":"Pip is happy"}`;
+ $("careBars").innerHTML=BARS.map(([k,n])=>`<div>${n} ${Math.round(C[k])}%<div style="height:12px;border-radius:9px;background:#2b3146"><div style="height:100%;border-radius:9px;width:${C[k]}%;background:${C[k]<30?"#fb7185":"#5fd9a8"}"></div></div></div>`).join("");
+ $("careLog").innerHTML=C.log.map(l=>`<div class="card">${esc(l)}</div>`).join("")||'<div class="muted">Nothing yet today.</div>'}
+function tick(){const now=Date.now(),mins=(now-C.at)/60000;C.at=now;for(const[k]of BARS)C[k]=Math.max(0,C[k]-mins*.25);save();paint()}
+function gain(k,n,note,xp=5){const before=C.xp/50|0;C[k]=Math.min(100,C[k]+n);C.xp+=xp;C.log=[`${new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})} · ${note}`,...C.log].slice(0,8);if((C.xp/50|0)>before){toast("Pip leveled up! 🎉");act("dance")}save();paint()}
+let ready=0;document.querySelectorAll("[data-care]").forEach(b=>b.onclick=()=>{if(Date.now()<ready)return;ready=Date.now()+1500;const k=b.dataset.care;
+ if(k==="feed"){act("feed");gain("food",20,"Ate a fish")}if(k==="play"){act("jump");gain("fun",20,"Played ball");C.rest=Math.max(0,C.rest-5)}if(k==="hug"){act("spin");gain("love",20,"Got a hug")}if(k==="nap"){act("sleep");gain("rest",30,"Took a nap")}});
+load();tick();setInterval(()=>{if(cur!==who())load();tick()},5000);
+// fish catch
+const cv=$("fishCv"),c=cv.getContext("2d");let px=200,items=[],score=0,left=0,run;
+const draw=()=>{c.clearRect(0,0,400,300);c.textAlign="center";c.font="30px sans-serif";items.forEach(i=>c.fillText(i.e,i.x,i.y));c.font="46px sans-serif";c.fillText("🐧",px,285)};
+const move=e=>{const r=cv.getBoundingClientRect();px=Math.max(24,Math.min(376,(e.clientX-r.left)*400/r.width));draw()};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);move(e)};cv.onpointermove=move;
+$("fishGo").onclick=()=>{clearInterval(run);items=[];score=0;left=900;run=setInterval(()=>{if(!$("win-fish").classList.contains("open"))return clearInterval(run);
+ if(--left%24===0)items.push({x:30+Math.random()*340,y:0,e:Math.random()<.8?"🐟":"🪨"});
+ items=items.filter(i=>{i.y+=3.5;if(i.y>250&&Math.abs(i.x-px)<34){const good=i.e==="🐟";score=Math.max(0,score+(good?1:-2));playTone(good?900:160,"triangle",.08);return false}return i.y<310});
+ $("fishInfo").textContent=`Fish ${score} · ${Math.ceil(left/30)}s`;draw();
+ if(left<=0){clearInterval(run);$("fishInfo").textContent=`You caught ${score} fish!`;if(score)gain("food",score*2,`Caught ${score} fish`,score)}},33)};
+draw();
+// talk
+const R=[[/hi|hey|hello/,"Hiii! I was waiting for you!"],[/how are|you ok/,()=>C.food<30?"Kinda hungry...":C.rest<30?"So sleepy...":"I'm great! You?"],[/joke/,"Why don't penguins like talking to strangers? They find it hard to break the ice."],[/fact/,"Penguins are birds that swim way better than they walk."],[/sad|bad day|upset/,"I'm sorry it's rough. I'm here. Maybe tell someone you trust too."],[/love|cute/,"Aww, I love you too! 💙"],[/dance/,()=>{act("dance");return"Watch this!"}],[/spin/,()=>{act("spin");return"Wheee!"}],[/name/,()=>`I'm ${document.querySelector('[data-pip="name"]').value||"Pip"}!`],[/lil/,"Lil Pip copies everything I do."],[/bye|night/,"Bye bye! Come back soon!"]];
+const line=(t,me)=>{const d=document.createElement("div");d.className="card";d.style.cssText=me?"align-self:flex-end;background:#3b4a78":"align-self:flex-start";d.textContent=t;$("talkLog").appendChild(d);$("talkLog").scrollTop=1e6};
+function say(t){line(t,true);const m=R.find(([re])=>re.test(t.toLowerCase())),a=m?(typeof m[1]==="function"?m[1]():m[1]):["Peep?","Tell me more!","Ooh, okay!"][Math.random()*3|0];setTimeout(()=>{line("🐧 "+a);playTone(1000,"sine",.1)},400)}
+["Hi!","How are you?","Tell a joke","Penguin fact","Dance"].forEach(t=>{const b=document.createElement("button");b.type="button";b.className="btn mini";b.textContent=t;b.onclick=()=>say(t);$("talkQuick").appendChild(b)});
+$("talkForm").onsubmit=e=>{e.preventDefault();const t=$("talkIn").value.trim();if(t){say(t);$("talkIn").value=""}};
 })();
 </script>
 </body>
