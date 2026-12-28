@@ -337,7 +337,7 @@
 </head>
 <body>
 <style>
-#boot{position:fixed;inset:0;z-index:100000;display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;gap:12px 44px;padding:16px;overflow:hidden;cursor:pointer;color:#eef4ff;font-family:system-ui,sans-serif;background:radial-gradient(circle at 50% 120%,#2b6f7a,#1d2450 45%,#0c0f1f 80%);transition:opacity .6s,transform .6s,visibility .6s;animation:bootFail .1s 9s forwards}
+#boot{position:fixed;inset:0;z-index:100000;display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;gap:12px 44px;padding:16px;overflow:hidden;color:#eef4ff;font-family:system-ui,sans-serif;background:radial-gradient(circle at 50% 120%,#2b6f7a,#1d2450 45%,#0c0f1f 80%);transition:opacity .6s,transform .6s,visibility .6s;animation:bootFail .1s 25s forwards}
 #boot.done{opacity:0;transform:scale(1.08);visibility:hidden}
 @keyframes bootFail{to{visibility:hidden;opacity:0}}
 #boot i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:twinkle 2s infinite alternate}
@@ -361,7 +361,7 @@
 .bootSide small{opacity:.6;display:flex;justify-content:space-between}
 @media(prefers-reduced-motion:reduce){#boot *{animation:none!important}}
 </style>
-<div id="boot" role="status"><div class="bootOrb"><span></span><span></span><span></span><canvas id="bootPip" width="320" height="416"></canvas></div><div class="bootSide"><h1>chev.</h1><div id="bootList"></div><div class="bootBar"><u id="bootFill"></u></div><small><span id="bootTip">Waking Pip up</span><span>tap to skip</span></small></div></div>
+<div id="boot" role="status"><div class="bootOrb"><span></span><span></span><span></span><canvas id="bootPip" width="320" height="416"></canvas></div><div class="bootSide"><h1>chev.</h1><div id="bootList"></div><div class="bootBar"><u id="bootFill"></u></div><small><span id="bootTip">Waking Pip up</span></small></div></div>
 
 <div class="wallpaper"></div>
 <audio id="bgMusic" loop preload="auto"></audio>
@@ -723,7 +723,7 @@ const SB_KEY = "sb_publishable_jskwZLfoYBWzJx_SIcqCzw_mNim4y8f";
 const OWNER_KEY = "chev-2026";
 const SESSION_KEY = "chev_clean_me";
 const ACCOUNT_STATE_TABLE = "account_state";
-const AI_API_KEY = "AQ.Ab8RN6JZtLpSAOFn6fV-0jc47JH185JjS1G8ZWZE0o4TDYjiNA";
+/* The AI key lives on the server (Supabase function "chev-ai"), not in this page. */
 const AI_MODEL = "gemini-3.5-flash-lite";
 const AI_DAILY_LIMIT = 100;
 const AI_WINDOW_MS = 24 * 60 * 60 * 1000;
@@ -1128,7 +1128,7 @@ function focusApp(id, refresh = true) {
   if (!refresh) return;
   if (id === "store") renderStore();
   if (id === "files") renderFiles();
-  if (id === "ai") renderAiQuota();
+  if (id === "ai") aiStatus();
   if (id === "work") renderWorkJobs();
   if (id === "vault") renderVault();
   if (id === "settings") syncSettingsUI();
@@ -1325,12 +1325,17 @@ $("resetSettingsBtn").onclick = () => { resetToGuestDefaults(); scheduleAccountP
 
 /* ================= AI, ECONOMY, AUDIO, INTERACTIVE CANVAS, SUPABASE ================= */
 function pruneAi(list){const c=Date.now()-AI_WINDOW_MS;return(Array.isArray(list)?list:[]).map(Number).filter(t=>Number.isFinite(t)&&t>c);}
-function getAiQuota(){const s=pruneAi(state.aiTimestamps),left=Math.max(0,AI_DAILY_LIMIT-s.length),oldest=s.length?Math.min(...s):0,rem=oldest?Math.max(0,oldest+AI_WINDOW_MS-Date.now()):0;return{left,reset:rem?`${Math.floor(rem/3600000)}h ${Math.ceil((rem%3600000)/60000)}m`:"ready"};}
-function renderAiQuota(){const q=getAiQuota();$("aiQuotaChip").textContent=`AI: ${q.left}`;$("aiQuotaBadge").textContent=`${q.left} / ${AI_DAILY_LIMIT}`;$("aiResetBadge").textContent=q.reset;$("aiInput").disabled=state.aiBusy||q.left<=0;}
-async function saveAi(stamps){const p=pruneAi(stamps);state.aiTimestamps=p;try{localStorage.setItem(AI_QUOTA_LOCAL_KEY,JSON.stringify(p));}catch{}renderAiQuota();await api("meta?on_conflict=key",{method:"POST",prefer:"resolution=merge-duplicates,return=minimal",body:{key:"ai_quota_v1",value:JSON.stringify(p),updated_at:new Date().toISOString()}}).catch(()=>{});}
+function getAiQuota(){const t=aiToken(),q=state.aiServer;if(!state.me)return{left:0,reset:"sign in"};if(!t)return{left:0,reset:"sign in again"};if(!q)return{left:AI_DAILY_LIMIT,reset:"ready"};const rem=Math.max(0,q.resetAt-Date.now());const left=q.left<=0&&!rem?AI_DAILY_LIMIT:q.left;return{left,reset:left<AI_DAILY_LIMIT&&rem?`resets in ${Math.floor(rem/36e5)}h ${Math.ceil(rem%36e5/6e4)}m`:"ready"};}
+function renderAiQuota(){const q=getAiQuota();$("aiQuotaChip").textContent=`AI: ${q.left}`;$("aiQuotaBadge").textContent=`${q.left} / ${AI_DAILY_LIMIT}`;$("aiResetBadge").textContent=q.reset;$("aiInput").disabled=state.aiBusy||(!!aiToken()&&q.left<=0);$("aiInput").placeholder=!state.me?"Sign in to use AI":!aiToken()?"Sign in again to use AI (press Ask)":q.left<=0?"No messages left for now":"Ask anything...";}
+const AI_TOKEN_KEY="chev_ai_token";
+function aiToken(){try{const t=JSON.parse(localStorage.getItem(AI_TOKEN_KEY));return t&&state.me&&t.user===state.me.username?t.token:"";}catch{return"";}}
+function aiDevice(){let d="";try{d=localStorage.getItem("chev_device")||"";if(!d){d=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);localStorage.setItem("chev_device",d);}}catch{}return d||"nostorage";}
+async function aiCall(body){try{const r=await fetch(`${SB_URL}/functions/v1/swift-responder`,{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({...body,device:aiDevice()})});const d=await r.json().catch(()=>({}));if(typeof d.left==="number")state.aiServer={left:d.left,resetAt:Date.now()+(d.reset||0)*1000};return{ok:r.ok,status:r.status,...d};}catch{return{ok:false,status:0};}}
+async function aiStatus(){if(!aiToken())return renderAiQuota();await aiCall({action:"status",token:aiToken()});renderAiQuota();}
+async function aiSignIn(user,pass){state.aiServer=null;const d=await aiCall({action:"login",username:user,password:pass});if(d.ok&&d.token){try{localStorage.setItem(AI_TOKEN_KEY,JSON.stringify({user:state.me.username,token:d.token}));}catch{}}renderAiQuota();}
 function renderAiFeed(){$("aiTypingBar").classList.toggle("on",state.aiBusy);$("aiFeed").innerHTML=state.aiHistory.length?state.aiHistory.map(m=>`<div class="msg ${m.role==="user"?"ai-user":"ai-bot"}"><div class="meta"><b>${m.role==="user"?esc(state.me?.username||"Guest"):"chev AI"}</b><span class="msg-time">${esc(m.time)}</span></div><div>${esc(m.text)}</div></div>`).join(""):`<div class="msg ai-bot">Ask chev AI anything.</div>`;$("aiFeed").scrollTop=$("aiFeed").scrollHeight;}
-$("aiForm").onsubmit=async e=>{e.preventDefault();if(state.aiBusy)return;const prompt=$("aiInput").value.trim();if(!prompt||getAiQuota().left<=0)return;$("aiInput").value="";state.aiHistory.push({role:"user",text:prompt,time:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});state.aiBusy=true;renderAiFeed();await saveAi([...pruneAi(state.aiTimestamps),Date.now()]);try{const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(AI_MODEL)}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":AI_API_KEY},body:JSON.stringify({contents:state.aiHistory.slice(-10).map(m=>({role:m.role==="user"?"user":"model",parts:[{text:m.text}]}))})});const d=await res.json();const reply=(d?.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("").trim()||"(Empty)";state.aiHistory.push({role:"model",text:reply,time:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});}catch(err){state.aiHistory.push({role:"model",text:"Error: "+err.message,time:"now"});}finally{state.aiBusy=false;renderAiFeed();renderAiQuota();}};
-$("aiClearChatBtn").onclick=()=>{state.aiHistory=[];renderAiFeed();};$("aiRefreshQuotaBtn").onclick=sync;
+$("aiForm").onsubmit=async e=>{e.preventDefault();if(state.aiBusy)return;if(!state.me||!aiToken())return openAuth("login");const prompt=$("aiInput").value.trim();if(!prompt||getAiQuota().left<=0)return;const now=()=>new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});$("aiInput").value="";state.aiHistory.push({role:"user",text:prompt,time:now()});state.aiBusy=true;renderAiFeed();renderAiQuota();const d=await aiCall({action:"ask",token:aiToken(),history:state.aiHistory.slice(-10).map(m=>({role:m.role,text:m.text}))});if(d.status===401){try{localStorage.removeItem(AI_TOKEN_KEY);}catch{}}const msg=d.ok?d.reply:d.error||(d.status===404?"AI isn't set up on the server yet.":"Couldn't reach the AI. Try again.");state.aiHistory.push({role:"model",text:msg,time:now()});state.aiBusy=false;renderAiFeed();renderAiQuota();};
+$("aiClearChatBtn").onclick=()=>{state.aiHistory=[];renderAiFeed();};$("aiRefreshQuotaBtn").onclick=aiStatus;
 
 function myWallet(){return state.me?(state.wallets[normalizeUsername(state.me.username)]||{username:state.me.username,coins:100,inventory:[],equipped:""}):{coins:0,inventory:[],equipped:""};}
 async function ensureWallet(){if(!state.me)return;const k=normalizeUsername(state.me.username);if(state.wallets[k])return;state.wallets[k]={username:k,coins:100,inventory:[],equipped:""};await api("wallets?on_conflict=username",{method:"POST",prefer:"resolution=ignore-duplicates,return=minimal",body:{username:k,coins:100,inventory:"[]",equipped:""}});}
@@ -1425,7 +1430,7 @@ function launchAboutBlank(){const w=window.open("about:blank","_blank");if(!w)re
 function openAuth(mode="login"){state.authMode=mode;$("authErr").textContent="";$("tabLogin").classList.toggle("on",mode==="login");$("tabRegister").classList.toggle("on",mode==="register");$("authSubmit").textContent=mode==="login"?"Login":"Create Account";$("authModal").classList.add("on");}
 $("closeAuthBtn").onclick=()=>$("authModal").classList.remove("on");
 $("openAuthBtn").onclick=$("settingsLoginBtn").onclick=()=>openAuth("login");
-$("logoutBtn").onclick=$("settingsLogoutBtn").onclick=()=>{clearTimeout(pushStateTimer);saveSession(null);resetToGuestDefaults();toast("Signed out");};
+$("logoutBtn").onclick=$("settingsLogoutBtn").onclick=()=>{clearTimeout(pushStateTimer);try{localStorage.removeItem(AI_TOKEN_KEY);}catch{}state.aiServer=null;saveSession(null);renderAiQuota();resetToGuestDefaults();toast("Signed out");};
 $("tabLogin").onclick=()=>openAuth("login");
 $("tabRegister").onclick=()=>openAuth("register");
 $("authForm").onsubmit=async e=>{
@@ -1452,6 +1457,7 @@ $("authForm").onsubmit=async e=>{
     if(hash!==acct.password_hash)return($("authErr").textContent="Wrong password.");
     saveSession({username:acct.username,role:okKey===OWNER_KEY?"Owner":(acct.role||"Member")});
   }
+  await aiSignIn(u,p);
   await ensureWallet();
   await pullAccountState(true);
   $("authModal").classList.remove("on");
@@ -2357,9 +2363,8 @@ const tips=["Waking Pip up","Pip Jr is stretching","Filling the aquarium","Fluff
 const tipRun=setInterval(()=>$("bootTip").textContent=tips[++ti%tips.length],700);
 const g=$("bootPip").getContext("2d"),pipRun=setInterval(()=>{g.clearRect(0,0,320,416);g.drawImage($("buddyCanvas"),0,0,320,416)},40);
 let gone=false;const done=()=>{if(gone)return;gone=true;boot.classList.add("done");clearInterval(tipRun);setTimeout(()=>{clearInterval(pipRun);boot.remove()},700)};
-boot.onclick=done;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const server=async()=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),2500);try{const r=await fetch(SB_URL+"/auth/v1/health",{headers:{apikey:SB_KEY},signal:a.signal});return r.status<500}catch{return false}finally{clearTimeout(t)}};
+const server=async()=>{const r=await Promise.race([api("accounts?select=username&limit=1"),wait(8000).then(()=>({ok:false}))]);return !!r.ok};
 const checks=[
  ["Apps",()=>APPS.length>0,()=>APPS.length+" ready","problem"],
  ["Saved login",()=>true,()=>state.me?"hi "+state.me.username:"not signed in"],
@@ -2367,9 +2372,9 @@ const checks=[
  ["Server",server,()=>"online","can't reach"],
  ["Pip and Pip Jr",()=>!!$("buddyCanvas"),()=>"awake","napping"]];
 const rows=checks.map(([n])=>{const d=document.createElement("div");d.innerHTML=`<span>${n}</span><b>...</b>`;$("bootList").appendChild(d);return d});
-(async()=>{for(let i=0;i<checks.length&&!gone;i++){const[,test,yes,no]=checks[i],row=rows[i];row.className="run";await wait(260);let ok=false;try{ok=await test()}catch{}
+(async()=>{for(let i=0;i<checks.length&&!gone;i++){const[,test,yes,no]=checks[i],row=rows[i];row.className="run";await wait(1400);let ok=false;try{ok=await test()}catch{}
  row.className=ok?"ok":"no";row.lastChild.textContent=ok?yes():no;$("bootFill").style.width=(i+1)/checks.length*100+"%"}
- await wait(550);done()})();
+ await wait(900);done()})();
 })();
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
@@ -2437,6 +2442,77 @@ const games=el("button","gameBtn","Games");games.onclick=()=>{$("homeBtn").click
 const full=el("button","fullBtn","⛶");full.title="Full screen";full.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
 $("homeBtn").after(games);bar.appendChild(full);
 const hide=()=>bar.style.visibility=document.querySelector(".gate-overlay:not(.hidden)")?"hidden":"";hide();setInterval(hide,500);
+})();
+</script>
+<style>
+#tabStrip{position:fixed;top:0;left:var(--side);right:0;height:40px;z-index:96;display:flex;align-items:flex-end;gap:2px;padding:0 8px;overflow-x:auto;scrollbar-width:none;background:#141238f2;border-bottom:1px solid #ffffff1f}
+#tabStrip .tb{display:flex;align-items:center;flex:1 1 130px;min-width:84px;max-width:180px;height:33px;border-radius:12px 12px 0 0;background:#ffffff0f;color:#cfd4f5}
+#tabStrip .tb.on{background:#3a3280;color:#fff}
+#tabStrip button{border:0;background:none;color:inherit;font:600 12px var(--sans);cursor:pointer;height:100%}
+#tabStrip .nm{flex:1;min-width:0;text-align:left;padding:0 4px 0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tabStrip .x{padding:0 10px;font-size:15px}
+body:has(.gate-overlay:not(.hidden)) #tabStrip{display:none}
+.desktop .win{top:40px!important;height:calc(100dvh - 98px)!important}
+.desktop .win .win-bar{display:none!important}
+#side{justify-content:flex-start}
+#side .grp{display:flex;flex-direction:column;gap:2px;flex:0 0 auto}#side .grp[hidden]{display:none}
+#side .grp button{flex:0 0 30px;min-height:30px}
+#side button.sec{justify-content:space-between;background:none;color:#a99cf0;font-size:10px;letter-spacing:1px;text-transform:uppercase;border-top:1px solid #ffffff1f;border-radius:0;margin-top:3px}
+#side button.sec i{font-style:normal}
+#side button{flex:0 0 30px}
+#side .brand{display:block!important}
+#folders{padding-top:42px!important}
+#nyCount{top:46px!important}
+#heroPills,#gameBtn,.pip-nav{display:none!important}
+</style>
+<script>
+/* ===== UPDATE 7: one side bar list + browser tabs ===== */
+(()=>{
+const gone=["sounds","breathe","zen","bubbles","tank","care","fish","ptalk","piano","whack","simon","rps","math","stopwatch","wheel","tapper","weather","clock","habits","grades","count","g2048","typing","palette","ideas","planner","focus","draw","cards","pass","memory","react","ttt","snow"];
+for(let i=APPS.length-1;i>=0;i--)if(gone.includes(APPS[i].id))APPS.splice(i,1);
+const el=(t,cls,html)=>{const e=document.createElement(t);if(cls)e.className=cls;if(t==="button")e.type="button";if(html!=null)e.innerHTML=html;return e};
+$("side").remove();
+const nav=el("nav");nav.id="side";document.body.appendChild(nav);
+const strip=el("div");strip.id="tabStrip";document.body.appendChild(strip);
+const wins=()=>[...document.querySelectorAll(".desktop .win")];
+const goHome=()=>{wins().forEach(w=>{if(w.classList.contains("open"))w.classList.add("minimized");w.classList.remove("active")});state.activeApp="";$("folders").scrollIntoView({block:"start"});renderTaskbar()};
+const show=w=>{focusApp(w.dataset.app,false)};
+$("homeBtn").onclick=goHome;
+// side bar: every app
+const items=()=>{const l=APPS.filter(a=>a.id!=="home"&&(!a.ownerOnly||isOwner())).map(a=>({n:a.title,i:appIconSvg(a.id),id:a.id,run:()=>focusApp(a.id)}));
+ for(const b of $("desktopIcons").querySelectorAll(".desk-icon")){const n=b.querySelector("span").textContent;if(["Party Snake","Fireworks","2027 Fortune","Resolutions"].includes(n))l.push({n,i:b.querySelector(".desk-ic-box").innerHTML,run:()=>b.click()})}
+ for(const a of STORE_CATALOG.filter(a=>state.installedApps.includes(a.id)))l.push({n:a.name,i:appIconSvg(a.icon),run:()=>launchStoreApp(a)});
+ l.push({n:"Cloak",i:appIconSvg("blank"),run:()=>$("cloakBtn").click()});return l};
+let drawn="";
+function list(){const l=items(),key=l.map(x=>x.n).join("|");if(key===drawn)return;drawn=key;nav.innerHTML="";nav.appendChild(el("div","brand","chev"));
+ const add=(x,box)=>{const b=el("button",null,x.i+`<span>${esc(x.n)}</span>`);if(x.id!=null)b.dataset.id=x.id;b.title=x.n;b.onclick=x.run;box.appendChild(b)};
+ add({n:"Home",i:appIconSvg("home"),id:"",run:goHome},nav);
+ const GROUPS=[["Social",["chev AI","Chat","Profile"]],["Fun",["Pip Studio","Games","Party Snake","Spin","Dice","Fireworks","2027 Fortune","Resolutions","Mood","Audio"]],["Tools",["Browser","Notes","Calc","Timer","Convert","Files","Tools","Console"]],["My Stuff",["Store","Shop","Work","Vault"]],["System",["Settings","Guide","Owner","Cloak"]]];
+ const used=new Set(GROUPS.flatMap(g=>g[1]));
+ for(const[name,names]of GROUPS){const mine=names.map(n=>l.find(x=>x.n===n)).filter(Boolean);
+  if(name==="My Stuff")mine.push(...l.filter(x=>!used.has(x.n)));
+  if(!mine.length)continue;
+  let shut;try{shut=localStorage.getItem("chev_side_"+name)}catch{}shut=shut==null?!["Social","Fun"].includes(name):shut==="1";
+  const head=el("button","sec",`<span>${name}</span><i></i>`),box=el("div","grp");
+  const set=v=>{box.hidden=v;head.lastChild.textContent=v?"▸":"▾";head.setAttribute("aria-expanded",!v)};
+  head.onclick=()=>{const v=!box.hidden;set(v);try{localStorage.setItem("chev_side_"+name,v?"1":"0")}catch{}};
+  mine.forEach(x=>add(x,box));set(shut);nav.append(head,box)}
+ mark()}
+// tabs on top
+let order=[],last="";
+function mark(){const open=wins().filter(w=>w.classList.contains("open"));
+ order=order.filter(w=>open.includes(w));open.forEach(w=>{if(!order.includes(w))order.push(w)});
+ const on=open.filter(w=>!w.classList.contains("minimized")).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];
+ open.forEach(w=>{if(w!==on&&w.classList.contains("active"))w.classList.remove("active")});if(on&&!on.classList.contains("active"))on.classList.add("active");
+ nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.id===(on?on.dataset.app:"")));
+ const key=order.map(w=>w.dataset.app).join()+"|"+(on?on.dataset.app:"");if(key===last)return;last=key;strip.innerHTML="";
+ const tab=(name,active,go,close)=>{const t=el("div","tb"+(active?" on":""));const n=el("button","nm");n.textContent=name;n.onclick=go;t.appendChild(n);if(close){const x=el("button","x","×");x.setAttribute("aria-label","Close "+name);x.onclick=close;t.appendChild(x)}strip.appendChild(t);if(active)t.scrollIntoView({block:"nearest",inline:"nearest"})};
+ tab("Home",!on,goHome);
+ order.forEach(w=>tab(w.querySelector(".win-title")?.textContent||w.dataset.app,w===on,()=>show(w),()=>{closeApp(w.dataset.app);mark()}))}
+new MutationObserver(mark).observe(document.querySelector(".desktop"),{subtree:true,attributes:true,attributeFilter:["class"]});
+list();mark();setInterval(list,1500);
+// home quick icons
+const dock=$("heroDock");dock.innerHTML="";["ai","chat","games","notes","shop","pip"].forEach(id=>{const a=APPS.find(x=>x.id===id);if(!a)return;const b=el("button",null,appIconSvg(id));b.title=a.title;b.setAttribute("aria-label",a.title);b.onclick=()=>focusApp(id);dock.appendChild(b)});
 })();
 </script>
 </body>
