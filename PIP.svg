@@ -2515,6 +2515,30 @@ list();mark();setInterval(list,1500);
 const dock=$("heroDock");dock.innerHTML="";["ai","chat","games","notes","shop","pip"].forEach(id=>{const a=APPS.find(x=>x.id===id);if(!a)return;const b=el("button",null,appIconSvg(id));b.title=a.title;b.setAttribute("aria-label",a.title);b.onclick=()=>focusApp(id);dock.appendChild(b)});
 })();
 </script>
+<style id="bgOnly">
+ html body .wallpaper.wallpaper:not(#x){display:block!important;opacity:1!important;filter:none;animation:none!important;background:#1b2733!important}
+ html body.wp-aurora .wallpaper.wallpaper:not(#x){background:#1c2b27!important}
+ html body.wp-dusk .wallpaper.wallpaper:not(#x){background:#33262a!important}
+ html body .desktop{background:transparent!important}
+ #scene3d{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<script>
+(()=>{
+const c=document.createElement("canvas");c.id="scene3d";document.querySelector(".wallpaper").appendChild(c);const g=c.getContext("2d");
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const stars=Array.from({length:90},()=>[rnd(),rnd()*.6,rnd()*1.6+.4]);
+const hills=[[.58,.16,"#2f4050",12],[.7,.13,"#233240",28],[.83,.1,"#16212b",55]].map(([y,h,col,depth])=>({col,depth,pts:Array.from({length:15},(_,i)=>[(i-2)/10,y-rnd()*h])}));
+let mx=0,tx=0,t=0;addEventListener("pointermove",e=>tx=e.clientX/innerWidth-.5);
+function draw(){
+ const calm=document.body.classList.contains("reduced-motion")||matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const W=c.width=innerWidth,H=c.height=innerHeight;if(!calm){t+=.004;mx+=(tx+Math.sin(t)*.2-mx)*.04}
+ g.fillStyle="#d9d4c3";for(const [x,y,r] of stars)g.fillRect(x*W-mx*5,y*H,r,r);
+ g.beginPath();g.arc(W*.8-mx*8,H*.2,Math.min(W,H)*.06,0,7);g.fill();
+ for(const h of hills){g.fillStyle=h.col;g.beginPath();g.moveTo(-100,H);for(const [x,y] of h.pts)g.lineTo(x*W-mx*h.depth,y*H);g.lineTo(W+100,H);g.fill()}
+ requestAnimationFrame(draw)}
+draw();
+})();
+</script>
 </body>
 </html>
   ]]></script>
